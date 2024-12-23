@@ -14,7 +14,7 @@ Standard Library
   - resources (memory, file handlers, etc) should be tied to object lifetimes, so they are automatically released when no longer needed.
   - I.e: Using std::vector instead of a raw array. It cleans after itself automatically.
 - Best practices: efficient and safe code
-  - avoid memory management when possible
+  - avoid memory management when possible: C++ requires careful use of resources unless you use smart pointers (modern c++) or rely on containers.
   - value semantics over raw pointers unless necessary 🌼
 - High-level abstraction
   - templates: generic codes for multiple types (std::vector<T> works for int, double, ..)
