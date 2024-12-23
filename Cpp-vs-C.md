@@ -79,3 +79,7 @@ std::vector<int> arr = {1,2,3};
 char name[] = "Lily";
 std::string name = "Lily";
 ```
+
+---
+
+> If your ultimate goal is to learn C++ and you don’t already know C, reading books or taking courses in C will not only waste your time, but it will teach you a bunch of things that you’ll explicitly have to un-learn when you finally get back on track and learn C++ (e.g., [malloc()](https://isocpp.org/wiki/faq/freestore-mgmt#new-vs-malloc), [printf()](https://isocpp.org/wiki/faq/input-output#iostream-vs-stdio), [unnecessary use of switch statements](https://isocpp.org/wiki/faq/virtual-functions), [error-code exception handling](https://isocpp.org/wiki/faq/exceptions), [unnecessary use of #define macros](https://isocpp.org/wiki/faq/inline-functions#inline-vs-macros), etc.).
