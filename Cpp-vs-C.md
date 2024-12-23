@@ -4,14 +4,10 @@ The common subset of C and C++ is easier to learn than C. There will be less typ
 
 See the versions to see the features included in C++ over the years.
 
-Best practices focuses on:
-- writing safe and maintainable code
-- leveraging STL (Standard Template Lib) and modern features
-- Avoiding manual memory management unless absolutely necessary.
-
 
 
 # Best practices
+
 ## 1. C-types 
 In C++ we avoid using C-types, except primitives.
 
