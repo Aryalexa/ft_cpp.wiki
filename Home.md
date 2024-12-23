@@ -1,9 +1,14 @@
 Welcome to the ft_cpp wiki!
 
-
+Webpages
 - [isocpp.org |Learning C++ if you already know C](https://isocpp.org/wiki/faq/c)
 - https://github.com/fffaraz/awesome-cpp?tab=readme-ov-file#readme
 - https://isocpp.org/wiki/faq/freestore-mgmt#new-vs-malloc
 
+Book
+- **A Tour of C++** by Bjarne Stroustrup (the creator of C++)
 
-Book: **A Tour of C++** by Bjarne Stroustrup (the creator of C++)
+Videos
+- [ ] I started learning C++ from the ‘Code with Harry’ channel, and I watched this video (https://www.youtube.com/watch?v=YXcgD8hRHYY) until the section on OOP (Object-Oriented Programming).
+
+- [ ] OOP from this freeCodeCamp video (https://www.youtube.com/watch?v=wN0x9eZLix4)." I learned constructor, encapsulation, abstraction, inheritance, and polymorphism.
