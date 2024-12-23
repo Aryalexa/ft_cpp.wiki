@@ -1,3 +1,37 @@
+Best practices focuses on:
+- writing safe and maintainable code
+- leveraging STL (Standard Template Lib) and modern features
+- Avoiding manual memory management unless absolutely necessary.
+
+# Versions
+c++98 (1998) vs c++11 (2011) vs c++11+ (14, 17, 20, 23)
+
+98 (first standardisation)
+- STL with containers (vector, map) and algorithms (sort)
+- exceptions, namespaces, basic RAII concepts 🌼
+- std::string
+- basic support for templates, enabling generic programming
+- Still relies heavily on manual memory management (new/delete) and raw pointers.
+
+11 (modern c++)
+- smart pointers for automatic mem mngmt
+- move semantics for handling remporary objects (std::move and rvalue references) 🌼
+- nullptr: a type-safe replacement for NULL
+- range-based FOR loops, simplified iterations over containers
+- lambdas for inline operations
+- threading
+- constexpr (const expr) for comile-time evaluation of functions and constants.
+- uniform initialization ({} for variables and objects)
+- auto Keyword (allows the compiler to deduce types automatically)
+
+
+
+
+_🌼 needs more explanation_
+
+
+
+# Best practices
 ## 1. C-types 
 In C++ we avoid using C-types, except primitives.
 
@@ -18,7 +52,7 @@ Why?
 
 Primitives: basic types like `int`, `float`, `double` and `char` are fundamental and are not tied to manual memory management.
 
-## 2. NULL and nullptr
+## 2. NULL and nullptr (c++11+)
 Best practice: Do not use `NULL`, use `nullptr`.
 - In C, null is defined as `#define NULL 0`. In cm 0 can act as a null pointer constant.
 - In C++, NULL is ambiguous. Overload could complicate things, integer vs pointer.
@@ -30,4 +64,18 @@ void func(int *);
 func(NULL); // !! ambiguous, int or int*?
 func(nullptr);
 ``` 
+## 3. Use STL containers
+Instead of war arrays.
+- `std::vector` for dynimic arrays
+- `std::array` for fixed-size arrays
+- `std::deque`, `std::list`, ... 
 
+```c++
+int arr[3] = {1,2,3};
+std::vector<int> arr = {1,2,3};
+``` 
+## 4. Use `std::string`
+```c++
+char name[] = "Lily";
+std::string name = "Lily";
+```
