@@ -62,4 +62,4 @@ std::string name = "Lily";
 ```
 
 ---
-
+ [Learning C++ if you already know C](https://isocpp.org/wiki/faq/c)
