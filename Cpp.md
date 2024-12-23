@@ -19,8 +19,37 @@ Standard Library
 - High-level abstraction
   - templates: generic codes for multiple types (std::vector<T> works for int, double, ..)
   - lambdas (c++11+)
-- 
-
 
 
 _🌼 needs extra explanation_
+
+## Learn steps
+
+### Syntax
+- std::cout vs printf
+- loop, conditionals, data types
+
+### OOP
+- classes, constructors, destructors, encapsulation, inheritance
+- polymorphism (virtual functions)
+
+### Memory Management
+- RAII - destructors, closing files, releasing resources
+- Smart pointers (c++11+)
+- C++98 alt: handle raw pointers
+
+### standard Lib
+- Containers
+- Algorithms
+- Iterators
+
+### Advances topics
+- templates - generic code for multiple data types
+```c++
+template <typename T>
+T add (T a, T b) {
+  return a + b;
+}
+```
+- exceptions: try-catch for error handling
+- modern features (c++11+): move semantics, lambdas
