@@ -1,3 +1,9 @@
+The common subset of C and C++ is easier to learn than C. There will be less type errors to catch manually (the C++ type system is stricter and more expressive), fewer tricks to learn (C++ allows you to express more things without circumlocution), and better libraries available. The best initial subset of C++ to learn is not “all of C”.
+
+> If your ultimate goal is to learn C++ and you don’t already know C, reading books or taking courses in C will not only waste your time, but it will teach you a bunch of things that you’ll explicitly have to un-learn when you finally get back on track and learn C++ (e.g., [malloc()](https://isocpp.org/wiki/faq/freestore-mgmt#new-vs-malloc), [printf()](https://isocpp.org/wiki/faq/input-output#iostream-vs-stdio), [unnecessary use of switch statements](https://isocpp.org/wiki/faq/virtual-functions), [error-code exception handling](https://isocpp.org/wiki/faq/exceptions), [unnecessary use of #define macros](https://isocpp.org/wiki/faq/inline-functions#inline-vs-macros), etc.).
+
+See the versions to see the features included in C++ over the years.
+
 Best practices focuses on:
 - writing safe and maintainable code
 - leveraging STL (Standard Template Lib) and modern features
@@ -56,4 +62,3 @@ std::string name = "Lily";
 
 ---
 
-> If your ultimate goal is to learn C++ and you don’t already know C, reading books or taking courses in C will not only waste your time, but it will teach you a bunch of things that you’ll explicitly have to un-learn when you finally get back on track and learn C++ (e.g., [malloc()](https://isocpp.org/wiki/faq/freestore-mgmt#new-vs-malloc), [printf()](https://isocpp.org/wiki/faq/input-output#iostream-vs-stdio), [unnecessary use of switch statements](https://isocpp.org/wiki/faq/virtual-functions), [error-code exception handling](https://isocpp.org/wiki/faq/exceptions), [unnecessary use of #define macros](https://isocpp.org/wiki/faq/inline-functions#inline-vs-macros), etc.).
