@@ -33,9 +33,7 @@ The class std::string is provided.
 to handle input/output operations.
 - Console i/o: std::cin, std::cout, std::cerr
 - file i/o: std::ifstream, std::ofstream, std::fstream (both)
-```c++
-#include <
-```
+
 
 ### Utilities
 std:pair, std:tuple
