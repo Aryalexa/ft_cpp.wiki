@@ -6,4 +6,4 @@ Welcome to the ft_cpp wiki!
 - https://isocpp.org/wiki/faq/freestore-mgmt#new-vs-malloc
 
 
-Book 
+Book: **A Tour of C++** by Bjarne Stroustrup (the creator of C++)
