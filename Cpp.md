@@ -1,0 +1,26 @@
+Basing our learing on the book A Tour of C++ by Bjarne Stroustrup (the creator of C++) (the book assumes you will write modern c++ when possible),  we have 2 main parts:
+
+Basic of the language
+- syntax, semantics, core constructs 🌼
+
+Standard Library
+- containers, algorithms, utilities
+
+## Key ideas
+- c++ is multi-paradigm: procedural, OO, and generic paradigms 🌼
+- c++ prioritises performance, fine-grain control and static typing
+- c++ is the language + the standard library
+- RAII (Resource acquisition is initialisation):
+  - resources (memory, file handlers, etc) should be tied to object lifetimes, so they are automatically released when no longer needed.
+  - I.e: Using std::vector instead of a raw array. It cleans after itself automatically.
+- Best practices: efficient and safe code
+  - avoid memory management when possible
+  - value semantics over raw pointers unless necessary 🌼
+- High-level abstraction
+  - templates: generic codes for multiple types (std::vector<T> works for int, double, ..)
+  - lambdas (c++11+)
+- 
+
+
+
+_🌼 needs extra explanation_
