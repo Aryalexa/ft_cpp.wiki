@@ -32,6 +32,7 @@ All standard library features are part of the std namespace
 std::cout << "Hello, World!" << std::endl;
 ```
 - To avoid writing std:: repeatedly, you can use `using namespace std;`. However, importing std globally is discouraged in large programs due to potential naming conflicts.
+
 ### Iterators: when to use them
 use them when
 1. Container Doesn't Support Indexing
@@ -62,3 +63,34 @@ for (std::list<int>::iterator it = lst.begin(); it != lst.end(); ++it) {
 }
 ```
 - For containers where iterators involve complex operations (e.g., `std::map` or `std::set`), always prefer `++it` over `it++` unless you specifically need the behavior of post-increment (i.e., a copy of the iterator before incrementing).
+
+
+
+
+### default function args
+C++ allows default arguments in function declarations (not allowed in C)
+
+```c++
+#include <iostream>
+void greet(const std::string& name = "Guest") {
+    std::cout << "Hello, " << name << "!" << std::endl;
+}
+
+int main() {
+    greet();            // Outputs: Hello, Guest!
+    greet("Alice");     // Outputs: Hello, Alice!
+    return 0;
+}
+```
+
+### Function Overloading
+In C++, you can have multiple functions with the same name, provided they have different parameter types or numbers.
+```
+void print(int x) { ... }
+void print(double x) { ... }
+int main() {
+    print(10);    // Calls the int version
+    print(3.14);  // Calls the double version
+    return 0;
+}
+```
