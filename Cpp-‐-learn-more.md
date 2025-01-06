@@ -1,3 +1,37 @@
+### Namespaces
+Namespaces allow you to organize code and avoid naming conflicts.
+
+- You can define your own namespaces.
+```c++
+namespace myNamespace {
+    int value = 42;
+    void myfunction() {
+       ...
+    }
+}
+```
+
+- You can access namespaces
+```c++
+myNamespace::myfunction();
+```
+
+- the `using` keyword. It can import an element from the namespace or the entire namespace.
+```c++
+using myNamespace::value; // now use just value
+std::cout << value << std::endl;
+
+using namespace myNamespace; // now you can use its elements without `myNamespace::`
+myfunction();
+```
+#### the `std` namespace
+All standard library features are part of the std namespace
+```c++
+#include <iostream>
+...
+std::cout << "Hello, World!" << std::endl;
+```
+- To avoid writing std:: repeatedly, you can use `using namespace std;`. However, importing std globally is discouraged in large programs due to potential naming conflicts.
 ### Iterators: when to use them
 use them when
 1. Container Doesn't Support Indexing
