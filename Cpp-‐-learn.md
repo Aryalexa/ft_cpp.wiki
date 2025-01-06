@@ -130,10 +130,44 @@ for (int val : vec) {  // Modern C++11+
 - Smart pointers (c++11+)
 - C++98 alt: handle raw pointers
 
+#### Memory
+Memory in C++ is categorized into:
+
+- Static memory: Allocated at _compile time_ and persists throughout the program's execution.
+- Stack memory: **Automatically** managed; stores _local variables_.
+- Heap memory (_dynamic_ memory): Must be explicitly allocated and deallocated by the **programmer**.
+
+**Dynamic mem mngmt**: In C, you use `malloc` and `free` for dynamic memory allocation. In C++, you use `new` and `delete` for heap allocation.
+```c++
+// raw pointer example
+int* ptr = new int(42);  // Allocate memory for an integer
+std::cout << *ptr << std::endl;
+delete ptr;             // Free the allocated memory
+```
+- remember to delete every memory allocated with new
+- Prefer automatic memory management with containers like std::vector or smart pointers (C++11+).
+
 ### 📗 standard Lib
 - Containers
 - Algorithms
 - Iterators
+
+#### Containers
+They are data structures provided by the C++ Standard Template Library (STL). 
+- They manage memory automatically and offer built-in operations like adding, removing, and iterating over elements.
+  - std::vector - dynamic array with automatic resizing
+    - contiguous memory (O(1) to insert/delete at the end, O(n) elsewehere)
+    - random access ([] op, at()) (O(1) for random access)
+  - std::array* (C++11)
+    - raw c-style arrays (`int ar[5]`) are not containers - fixed size, fast and lightweight
+    - `std::array<int> arr` is a container (c++11) - fixed size, safe access, itarators support
+  - std::list - doubly-linked list
+    - no random access (O(n) to traverse)
+    - efficient insertions/deletions (O(1)) at any position if you use an iterator 🌼
+  - std::deque - double-ended queue
+  - std::map - associative container w key-value pairs (sorted)
+  - std::set - collection of unique elements (sorted)
+- Seeing a performance table could be interesting
 
 #### Containers Operations
 Common Operations
