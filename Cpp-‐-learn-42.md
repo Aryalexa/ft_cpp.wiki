@@ -70,7 +70,9 @@ cmake .. && make && sudo make install
 
 <details>
 <summary>🔹 `namespace <ns_name>` and `friend` keywords</summary>
+
 - Unless explicitly stated otherwise, they are forbidden in the project.
+- encapsulation ensures everything is its it place and protected. The `friend` keyword is a bypass that gives one class or function access to the **private** and **protected** members of another class.
 </details>
 
 <details>
