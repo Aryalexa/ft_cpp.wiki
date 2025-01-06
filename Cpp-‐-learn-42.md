@@ -1,7 +1,6 @@
 intro
 
-<details>
-<summary>🔹 compilation</summary>
+<details><summary>🔹 compilation</summary>
 
 Compile your code with `c++` and the flags `-Wall -Wextra -Werror`
 - `c++` is often just a **symlink** to the default C++ compiler on your system. On most Linux systems, it points to g++. Clang for Mac.
@@ -18,8 +17,7 @@ g++ -std=c++17 -o modern_program modern_program.cpp   # Modern
 
 </details>
 
-<details>
-<summary>🔹 style</summary>
+<details><summary>🔹 style</summary>
 
 naming files, classes, functions, member functions and attributes
 - class names in UpperCamelCase format
@@ -28,8 +26,7 @@ naming files, classes, functions, member functions and attributes
 character and displayed to the standard output.
 </details>
 
-<details>
-<summary>🔹 standard library and external libraries</summary>
+<details><summary>🔹 standard library and external libraries</summary>
 
 Standard Library
 - Utilities (iostream, string, ..)
@@ -68,13 +65,11 @@ cmake .. && make && sudo make install
 
 </details>
 
-<details>
-<summary>🔹 namespaces and <code>using namespace ns_name</code></summary>
+<details><summary>🔹 namespaces and <code>using namespace ns_name</code></summary>
 ...
 </details>
 
-<details>
-<summary>🔹 the <code>friend</code> keyword</summary>
+<details><summary>🔹 the <code>friend</code> keyword</summary>
 
 - In OOP, encapsulation ensures everything is its it place and protected.
 - The `friend` keyword is a bypass that gives one class or function access to the **private** and **protected** members of another class.
@@ -82,14 +77,12 @@ cmake .. && make && sudo make install
 - Use Carefully for Testing: Friends are sometimes used in testing to grant access to private members for verification. This is fine in test code, but avoid doing it in production.
 </details>
 
-<details>
-<summary>🔹 <code>new</code> keyword</summary>
+<details><summary>🔹 <code>new</code> keyword</summary>
 ...
 - you must avoid memory leaks
 </details>
 
-<details>
-<summary>🔹 Orthodox Canonical Form</summary>
+<details><summary>🔹 Orthodox Canonical Form</summary>
 ...
 </details>
 
@@ -135,7 +128,7 @@ for traverse the string we can use the string methods `.length()` or `.size()`
 ```c++
 #include <iostream>
 ...
-std::cout << "my string: " << str << endl;
+std::cout << "my string: " << str << std::endl;
 ```
 </details>
 
