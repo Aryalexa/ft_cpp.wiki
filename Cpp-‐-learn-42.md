@@ -2,9 +2,11 @@ intro
 
 <details>
 <summary>🔹 compilation</summary>
+
 Compile your code with `c++` and the flags `-Wall -Wextra -Werror`
 - c++ is a compiler
 - compiling with the flag `-std=c++98`
+
 </details>
 
 <details>
