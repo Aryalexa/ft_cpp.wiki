@@ -69,10 +69,17 @@ cmake .. && make && sudo make install
 </details>
 
 <details>
-<summary>🔹 `namespace <ns_name>` and `friend` keywords</summary>
+<summary>🔹 namespaces and <code>using namespace ns_name</code></summary>
+...
+</details>
 
-- Unless explicitly stated otherwise, they are forbidden in the project.
-- encapsulation ensures everything is its it place and protected. The `friend` keyword is a bypass that gives one class or function access to the **private** and **protected** members of another class.
+<details>
+<summary>🔹 the <code>friend</code> keyword</summary>
+
+- In OOP, encapsulation ensures everything is its it place and protected.
+- The `friend` keyword is a bypass that gives one class or function access to the **private** and **protected** members of another class.
+- Using `friend` excessively can break encapsulation and make code harder to maintain. Use it only when absolutely necessary.
+- Use Carefully for Testing: Friends are sometimes used in testing to grant access to private members for verification. This is fine in test code, but avoid doing it in production.
 </details>
 
 <details>
