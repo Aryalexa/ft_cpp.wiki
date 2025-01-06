@@ -111,4 +111,25 @@ You should use each of each of your headers independently from others. avoid the
 
 ex00 - string, cout, program arguments
 
+main + use of strings
+```c++
+#include <string>
+
+int main(){
+  std::string s = "hi";
+}
+```
+upper case
+```c++
+#include <cctype> // for toupper()
+c = std::toupper(c); // uppercase for a character
+```
+print
+```c++
+#include <iostream>
+...
+cout << "my string: " << str << endl;
+```
+program args
+
 ex01 - classes
