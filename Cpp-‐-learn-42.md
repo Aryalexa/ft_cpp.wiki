@@ -54,7 +54,7 @@ External libraries
 # Example: Installing Boost on Ubuntu
 sudo apt install libboost-all-dev
 ```
-- Insatall from Source
+- Install from Source
 ```sh
 git clone https://github.com/some-library.git
 cd some-library
@@ -145,3 +145,6 @@ int main(int argc, char* argv[]) {
 
 
 ex01 - classes
+- classes files: MyClass.h and MyClass.cpp
+- private static const for MAX_N
+- 
