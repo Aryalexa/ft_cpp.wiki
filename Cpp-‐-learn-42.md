@@ -32,7 +32,8 @@ character and displayed to the standard output.
 <summary>🔹 standard library and external libraries</summary>
 
 Standard Library
-- Containers and Algorithms (`<algorithm>`).
+- Utilities (iostream, string, ..)
+- Containers (vector, deque, map, ..)and Algorithms (`<algorithm>`).
 - Already included with the language.
 
 External libraries
@@ -73,7 +74,7 @@ cmake .. && make && sudo make install
 </details>
 
 <details>
-<summary>🔹 `new` keyword</summary>
+<summary>🔹 <code>new</code> keyword</summary>
 ...
 - you must avoid memory leaks
 </details>
