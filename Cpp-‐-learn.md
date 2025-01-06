@@ -126,6 +126,68 @@ for (int val : vec) {  // Modern C++11+
 - polymorphism (virtual functions)
 
 - encapsulation: private and protected members of a class
+
+
+#### classes - organizing files
+- best practice: separate the declaration (.h) and implementation (.cpp)
+- it's best to have one class per pair of .h and .cpp files.
+- Header files (.h)
+  - class declaration: member variables + method prototypes
+  - guards
+- Source files (.cpp)
+  - implements the methods declared in the .h
+  - includes the corresponding .h file.
+```
+project/
+├── Makefile
+├── main.cpp        # Entry point of the program
+├── MyClass.h       # Header file for MyClass
+├── MyClass.cpp     # Implementation file for MyClass
+```
+#### classes - headers
+Usually contain
+- guards or `#pragma once`
+- necessary includes
+- class declaration and method prototypes
+
+Guards as always
+```c++
+#ifndef MYCLASS_H    // Include Guard Start
+#define MYCLASS_H
+
+#include <string>    // Only include what's necessary
+
+class MyClass {
+private:
+    int id;
+    std::string name;
+
+public:
+    // Constructor
+    MyClass(int id, const std::string& name);
+
+    // Member function
+    void display() const;
+};
+
+#endif // MYCLASS_H  
+```
+
+Implementation
+```c++
+#include "MyClass.h"
+#include <iostream>
+
+// Constructor Implementation
+MyClass::MyClass(int id, const std::string& name)
+    : id(id), name(name) {}
+
+// Method Implementation
+void MyClass::display() const {
+    std::cout << "ID: " << id << ", Name: " << name << std::endl;
+}
+```
+
 ### 📗 Memory Management
 - RAII - destructors, closing files, releasing resources
 - Smart pointers (c++11+)
