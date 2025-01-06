@@ -4,8 +4,17 @@ intro
 <summary>🔹 compilation</summary>
 
 Compile your code with `c++` and the flags `-Wall -Wextra -Werror`
-- c++ is a compiler
-- compiling with the flag `-std=c++98`
+- `c++` is often just a **symlink** to the default C++ compiler on your system. On most Linux systems, it points to g++. Clang for Mac.
+
+Compiling with the flag `-std=c++98`
+- You can control the version of the C++ standard your compiler uses by specifying the appropriate standard flag in the compiling command.
+- When you specify a C++ standard (e.g., -std=c++98), the compiler will enable or disable features depending on the selected version, and strictly enforce rules of the specified version.
+- Testing for Compatibility: If you need to work on both modern and legacy projects, explicitly compile your code with the required version flag to ensure compatibility
+```
+g++ -std=c++98 -o legacy_program legacy_program.cpp   # Legacy
+g++ -std=c++17 -o modern_program modern_program.cpp   # Modern
+
+```
 
 </details>
 
@@ -21,10 +30,41 @@ character and displayed to the standard output.
 
 <details>
 <summary>🔹 standard library and external libraries</summary>
-- std lib: Containers and Algorithms (<algorithm>)
-- you can’t use any other external library
-- C++11 (and derived forms) and Boost libraries are forbidden. 
-- 
+
+Standard Library
+- Containers and Algorithms (`<algorithm>`).
+- Already included with the language.
+
+External libraries
+- types
+  - header-only libs. Ex: Boost, Eigen
+    - simply include the header file `#include <Eigen/Dense>`
+  - static libs. They are `.a`/`.lib` files that need to be linked at runtime.
+    - link the lib using the compiler (-l flag)
+    - provide the include (-I flag) and library (-L flag) paths.
+    ```sh
+    g++ -I/usr/include -L/usr/lib -lboost_system -o my_program my_program.cpp
+    ```
+  - dynamic/shared libs. They are `.so`/`.dyLib`/`.dll` files linked at runtime.
+- Boost - a popular general-purpose external lib
+  - many areas: containers, threading, regex, file systems, networking, etc.
+  - high-quality, peer-reviewed.
+  - Install via system package managers or source code.
+- GLib, Eigen, Armadillo, CGAL, SDL2, SFML, OpenGL/GLFW/GLUT, Qt, wxWidgets, Boost.Asio, POCO C++, TensorFlow C++ API, Dlib, SQLite3, MySQL Connector/C++, Google Test, fmt, spdlog, Cereal/Boost.Serialization
+- Install the Library via System Package Managers: Most libraries are available via package managers like apt (Ubuntu), brew (macOS), or pacman (Arch).
+```sh
+# Example: Installing Boost on Ubuntu
+sudo apt install libboost-all-dev
+```
+- Insatall from Source
+```sh
+git clone https://github.com/some-library.git
+cd some-library
+mkdir build && cd build
+cmake .. && make && sudo make install
+```
+- If you're stuck with C++98, make sure to check the library documentation to confirm compatibility.
+
 </details>
 
 <details>
