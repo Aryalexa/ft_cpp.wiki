@@ -26,6 +26,14 @@ myfunction();
 ```
 - Use namespaces (`std`, custom) for code organization and to avoid name conflicts.
 - Avoid `using namespace` in headers or global scope for larger projects.
+
+#### std lib's header files
+Example
+- `<cctype>` is part of the C++ Standard Library. 
+- It’s a C++ wrapper for the C <ctype.h> header, which provides similar functionality.
+- `<cctype>` belongs to the Standard Library's header files for character handling.
+- If you include `<ctype.h>` instead of `<cctype>`, the functions are in the global namespace.
+
 #### the `std` namespace
 All standard library features are part of the std namespace
 ```c++
