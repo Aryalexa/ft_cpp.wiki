@@ -131,12 +131,7 @@ for (int val : vec) {  // Modern C++11+
 #### classes - organizing files
 - best practice: separate the declaration (.h) and implementation (.cpp)
 - it's best to have one class per pair of .h and .cpp files.
-- Header files (.h)
-  - class declaration: member variables + method prototypes
-  - guards
-- Source files (.cpp)
-  - implements the methods declared in the .h
-  - includes the corresponding .h file.
+
 ```
 project/
 ├── Makefile
@@ -144,13 +139,12 @@ project/
 ├── MyClass.h       # Header file for MyClass
 ├── MyClass.cpp     # Implementation file for MyClass
 ```
-#### classes - headers
+
+#### classes - Header files (.h)
 Usually contain
 - guards or `#pragma once`
 - necessary includes
-- class declaration and method prototypes
-
-Guards as always
+- class declaration: member variables + method prototypes
 ```c++
 #ifndef MYCLASS_H    // Include Guard Start
 #define MYCLASS_H
@@ -173,7 +167,9 @@ public:
 #endif // MYCLASS_H  
 ```
 
-Implementation
+#### Implementation - Source files (.cpp)
+- implements the methods declared in the .h
+- includes the corresponding .h file.
 ```c++
 #include "MyClass.h"
 #include <iostream>
