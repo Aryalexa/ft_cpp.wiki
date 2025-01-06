@@ -125,6 +125,7 @@ for (int val : vec) {  // Modern C++11+
 - classes, constructors, destructors, encapsulation, inheritance
 - polymorphism (virtual functions)
 
+- encapsulation: private and protected members of a class
 ### 📗 Memory Management
 - RAII - destructors, closing files, releasing resources
 - Smart pointers (c++11+)
@@ -181,6 +182,7 @@ Container-Specific Highlights
 - std::list: Fast insertion/deletion at _any position_.
 - std::map/std::set: efficient _searches_ (insert, find (by key), count (checker), erase)
 - std::deque: Fast insertions/removals _at both ends_. push and pop for front and back
+
 ### 📗 Advances topics
 - templates - generic code for multiple data types
 ```c++
