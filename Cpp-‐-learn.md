@@ -121,6 +121,18 @@ for (int val : vec) {  // Modern C++11+
 - Algorithms
 - Iterators
 
+#### Containers Operations
+Common Operations
+- Iterators (begin(), end(), rbegin(), rend()).
+- Element access (at(), [] op, front(), back())
+- Modifiers (push_back, insert, erase, clear).
+- Capacity (size(), empty(), max_size()).
+
+Container-Specific Highlights
+- std::vector: Dynamic resizing, random access, efficient traversal. (resize, reserve)
+- std::list: Fast insertion/deletion at _any position_.
+- std::map/std::set: efficient _searches_ (insert, find (by key), count (checker), erase)
+- std::deque: Fast insertions/removals _at both ends_. push and pop for front and back
 ### 📗 Advances topics
 - templates - generic code for multiple data types
 ```c++
