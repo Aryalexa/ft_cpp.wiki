@@ -141,6 +141,8 @@ project/
 ```
 
 #### classes - Header files (.h)
+Used for defining the interface of your class. (what the class does)
+
 Usually contain
 - guards or `#pragma once`
 - necessary includes
@@ -168,8 +170,9 @@ public:
 ```
 
 #### Implementation - Source files (.cpp)
-- implements the methods declared in the .h
-- includes the corresponding .h file.
+- Keep your class's logic and method definitions separate from the interface. (how it works)
+- implement the methods declared in the .h
+- include the corresponding .h file.
 ```c++
 #include "MyClass.h"
 #include <iostream>
