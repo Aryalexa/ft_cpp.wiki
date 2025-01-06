@@ -104,14 +104,14 @@ cmake .. && make && sudo make install
 You should use each of each of your headers independently from others. avoid the problem of double inclusion by adding include guards. 
 </details>
 
-<details>
-<summary>🔹 ...</summary>
+<details><summary>🔹 ...</summary>
 ...
 </details>
 
 ex00 - string, cout, program arguments
 
-main + use of strings
+<details><summary>🔹 main + use of strings</summary>
+
 ```c++
 #include <string>
 
@@ -119,17 +119,36 @@ int main(){
   std::string s = "hi";
 }
 ```
-upper case
+</details>
+
+<details><summary>🔹 upper case</summary>
+
 ```c++
-#include <cctype> // for toupper()
+#include <cctype> // for character functions: classification and conversion - If you include <ctype.h> instead of <cctype>, the functions are in the global namespace.
 c = std::toupper(c); // uppercase for a character
 ```
-print
+for traverse the string we can use the string methods `.length()` or `.size()`
+</details>
+
+<details><summary>🔹 print</summary>
+
 ```c++
 #include <iostream>
 ...
-cout << "my string: " << str << endl;
+std::cout << "my string: " << str << endl;
 ```
-program args
+</details>
+
+<details><summary>🔹 program args</summary>
+
+```c++
+int main(int argc, char* argv[]) {
+ ...
+}
+```
+- argc - argument count (including the program name)
+- argv - argument vector in a c-style string
+</details>
+
 
 ex01 - classes
