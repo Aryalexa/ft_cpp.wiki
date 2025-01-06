@@ -24,6 +24,8 @@ std::cout << value << std::endl;
 using namespace myNamespace; // now you can use its elements without `myNamespace::`
 myfunction();
 ```
+- Use namespaces (`std`, custom) for code organization and to avoid name conflicts.
+- Avoid `using namespace` in headers or global scope for larger projects.
 #### the `std` namespace
 All standard library features are part of the std namespace
 ```c++
