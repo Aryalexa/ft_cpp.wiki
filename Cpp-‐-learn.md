@@ -57,25 +57,71 @@ T add (T a, T b) {
 
 ---
 
-### Syntax
+### 📗 Syntax
 - std::cout vs printf
 - loop, conditionals, data types
+#### Loops
+- `for` loop, `while` loop, `do-while` loop
+```c++
+    for (int i = 0; i < 5; ++i) {
+        ...
+    }
 
-### OOP
+    int i = 0;
+    while (i < 5) {
+        ...
+        ++i;
+    }
+
+    int j = 0;
+    do { // the loop executes at least once.
+        ...
+        ++j;
+    } while (j < 5);
+
+```
+- index-based loops to traverse containers (that support indexes)
+```c++
+std::vector<int> vec = {1, 2, 3, 4, 5};
+// Index-based traversal
+for (size_t i = 0; i < vec.size(); ++i) {
+    std::cout << vec[i] << " ";  // Outputs: 1 2 3 4 5
+}
+```
+- iterators - used to traverse containers
+```c++
+std::vector<int> vec = {1, 2, 3, 4, 5};
+// Iterator-based traversal
+for (std::vector<int>::iterator it = vec.begin(); it != vec.end(); ++it) {
+    std::cout << *it << " ";  // Outputs: 1 2 3 4 5
+}
+```
+  - vec.begin() and ve.end() returns an iterator
+  - `*it` dereferences the iterator to access the value.
+- reverse iteration ``for (std::vector<int>::reverse_iterator rit = vec.rbegin(); rit != vec.rend(); ++rit) {...}``
+- iterators when we don't want to modify the elements ``std::vector<int>::const_iterator it = vec.begin(); ...``
+
+- Range-based `for` loops (C++11+)
+```c++
+for (int val : vec) {  // Modern C++11+
+    std::cout << val << " ";
+}
+```
+### 📗 OOP
 - classes, constructors, destructors, encapsulation, inheritance
 - polymorphism (virtual functions)
 
-### Memory Management
+### 📗 Memory Management
 - RAII - destructors, closing files, releasing resources
 - Smart pointers (c++11+)
 - C++98 alt: handle raw pointers
 
-### standard Lib
+### 📗 standard Lib
 - Containers
 - Algorithms
 - Iterators
 
-### Advances topics
+### 📗 Advances topics
 - templates - generic code for multiple data types
 ```c++
 template <typename T>
