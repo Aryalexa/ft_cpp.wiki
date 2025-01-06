@@ -37,7 +37,7 @@ Primitives: basic types like `int`, `float`, `double` and `char` are fundamental
 Best practice: Do not use `NULL`, use `nullptr`.
 - In C, null is defined as `#define NULL 0`. In cm 0 can act as a null pointer constant.
 - In C++, NULL is ambiguous. Overload could complicate things, integer vs pointer.
-- `nullptr`was introduced in C++11. It is a type-safe null pointer constant.
+- `nullptr` was introduced in C++11. It is a type-safe null pointer constant.
 
 ```c++
 void func(int);
@@ -60,6 +60,11 @@ std::vector<int> arr = {1,2,3};
 char name[] = "Lily";
 std::string name = "Lily";
 ```
+
+## 5. input and output
+Type-safe cin/cout for input/output. instead of printf and scanf
+
+## 6. OO features like constructors
 
 ---
  [Learning C++ if you already know C](https://isocpp.org/wiki/faq/c)
