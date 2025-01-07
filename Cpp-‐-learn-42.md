@@ -178,3 +178,15 @@ public:
   - Typical examples include:
     - Getter functions that simply return the values of member variables.
     - Utility functions that perform calculations based on member variables without altering them.
+
+- private static members of a class
+  - can be accessed inside the class only (no children can access)
+  - they belong to the class, not to a specific instance.
+  - use: `MyClass::myStaticVar`, `MyClass::myStaticFunc(..)`
+  - variables: 
+    - they are declare in the interface. they are defined and initialized outside the class.
+    - data shared among all instances
+  - functions:
+    - used by other class members
+    - cannot access instance-specific data, only other static data
+- `amounts_size` in the code is initialized using **direct initialization** (with parentheses), which is a valid C++ style.
