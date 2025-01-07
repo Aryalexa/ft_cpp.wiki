@@ -190,3 +190,4 @@ public:
     - used by other class members
     - cannot access instance-specific data, only other static data
 - `amounts_size` in the code is initialized using **direct initialization** (with parentheses), which is a valid C++ style.
+- `std::vector` has a constructor that takes a pair of iterators (or pointers) to initialize the vector with elements from a range.
