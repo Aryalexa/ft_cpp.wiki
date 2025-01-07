@@ -123,15 +123,13 @@ for (int val : vec) {  // Modern C++11+
 ```
 #### Passings arguments
 General methods
-- Pass by value `void function(Type arg);`
+- Pass by **value** `void function(Type arg);`
    - a copy is created, you don't want to change the original value.
-   -
-- Pass by reference `void function(Type &arg);`
+- Pass by **reference** `void function(Type &arg);`
   - modify the original value
-  - 
-- Pass by constant reference `void function(const Type &arg);`
+- Pass by **constant reference** `void function(const Type &arg);`
   - read-only. prevent modification without creating a copy.
-- Pass by pointer `void function(Type *arg);`
+- Pass by **pointer** `void function(Type *arg);`
   - null pointers are available, your logic asks for pointers.
 - Pass by Rvalue Reference (C++11+) `void function(Type &&arg);`
   - for handling temporary objects efficiently
