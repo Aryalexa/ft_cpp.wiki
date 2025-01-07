@@ -1,4 +1,4 @@
-intro
+### intro
 
 <details><summary>🔹 compilation</summary>
 
@@ -101,7 +101,7 @@ You should use each of each of your headers independently from others. avoid the
 ...
 </details>
 
-ex00 - string, cout, program arguments
+### ex00
 
 <details><summary>🔹 main + use of strings</summary>
 
@@ -144,7 +144,7 @@ int main(int argc, char* argv[]) {
 </details>
 
 
-ex01 - classes
+### ex01
 - classes files: MyClass.h and MyClass.cpp
 - private static const for MAX_N
 - iomanip for display format
@@ -159,3 +159,19 @@ while (!(cin >> number) || number <= 0) { // check input and positive
     cout << "Invalid input. Please enter a positive number: ";
 }
 ```
+
+### ex02
+
+- TTD - test-driven development
+- typedef inside the class - 
+```c++
+class Account {
+public:
+	typedef Account    t; // declares an alias t for the class Account (type).
+    ...
+};
+```
+- `const` at the end of the function declaration
+  - the function cannot modify the state of the object it belongs to.
+  - It **promises** that this member function will not change any member variables of the class (except those explicitly marked as `mutable`).
+  - The `const` applies to the object on which the function is called, ensuring it is read-only when this function executes.
