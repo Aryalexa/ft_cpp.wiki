@@ -101,7 +101,7 @@ You should use each of each of your headers independently from others. avoid the
 ...
 </details>
 
-### ex00
+### mod00 - ex00
 
 <details><summary>🔹 main + use of strings</summary>
 
@@ -144,7 +144,7 @@ int main(int argc, char* argv[]) {
 </details>
 
 
-### ex01
+### mod00 - ex01
 - classes files: MyClass.h and MyClass.cpp
 - private static const for MAX_N
 - iomanip for display format
@@ -160,7 +160,7 @@ while (!(cin >> number) || number <= 0) { // check input and positive
 }
 ```
 
-### ex02
+### mod00 - ex02
 
 - TTD - test-driven development
 - typedef inside the class - 
@@ -191,3 +191,12 @@ public:
     - cannot access instance-specific data, only other static data
 - `amounts_size` in the code is initialized using **direct initialization** (with parentheses), which is a valid C++ style.
 - `std::vector` has a constructor that takes a pair of iterators (or pointers) to initialize the vector with elements from a range.
+
+### mod01
+Memory allocation, pointers to members, references, switch statement
+
+### mod01 - ex00
+
+### mod01 - ex06
+
+
