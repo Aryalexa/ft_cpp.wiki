@@ -175,3 +175,6 @@ public:
   - the function cannot modify the state of the object it belongs to.
   - It **promises** that this member function will not change any member variables of the class (except those explicitly marked as `mutable`).
   - The `const` applies to the object on which the function is called, ensuring it is read-only when this function executes.
+  - Typical examples include:
+    - Getter functions that simply return the values of member variables.
+    - Utility functions that perform calculations based on member variables without altering them.
