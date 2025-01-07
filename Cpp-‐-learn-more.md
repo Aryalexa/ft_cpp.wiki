@@ -115,3 +115,21 @@ Best Practices
 Is it really a helper function? When to Avoid This Approach
 - Reusability: If the auxiliary function needs to be reused in other .cpp files, you might need to declare it in a .h file or consider moving it to a utility namespace or class.
 - Testing: If the function needs to be tested independently, it must be declared and defined in a way that allows external access.
+
+### Cleaning the input buffer
+Use `std::cin.ignore()`/`std::cin.ignore(n, delim)`. 
+- it skips characters in the input buffer.
+- n: Maximum number of characters to ignore.
+- delim: Delimiter where it stops ignoring (default is '\n').
+
+Common uses
+- discard the remaining input on the current line
+```c++
+std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+```
+- If you switch between different input methods (e.g., cin/getline), you must clean the buffer to prevent leftover input from interfering.
+- If an invalid input is encountered (e.g., non-numeric input for an int), clear the error state with std::cin.clear() and clean the buffer
+```c++
+cin.clear();
+cin.ignore(numeric_limits<streamsize>::max(), '\n');
+```
