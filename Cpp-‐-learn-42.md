@@ -147,4 +147,14 @@ int main(int argc, char* argv[]) {
 ex01 - classes
 - classes files: MyClass.h and MyClass.cpp
 - private static const for MAX_N
-- 
+- iomanip for display format
+- reading a number with std::cin
+```c++
+cout << "Enter a positive number: ";
+while (!(cin >> number) || number <= 0) { // check input and positive
+    cin.clear(); // reset error state of std::in
+    cin.ignore(1000, '\n'); //discard invalid chars in the input buffer..
+    // ..up to a newline, preventing an infinite loop
+    cout << "Invalid input. Please enter a positive number: ";
+}
+```
