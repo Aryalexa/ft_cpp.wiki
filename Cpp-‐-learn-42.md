@@ -148,6 +148,7 @@ ex01 - classes
 - classes files: MyClass.h and MyClass.cpp
 - private static const for MAX_N
 - iomanip for display format
+- std::cin reads until first whitespace, std::getline (from string) reads until nl.
 - reading a number with std::cin
 ```c++
 cout << "Enter a positive number: ";
