@@ -184,7 +184,7 @@ public:
   - they belong to the class, not to a specific instance.
   - use: `MyClass::myStaticVar`, `MyClass::myStaticFunc(..)`
   - variables: 
-    - they are declare in the interface. they are defined and initialized outside the class.
+    - they are declare in the interface. they are defined and initialized in the cpp file.
     - data shared among all instances
   - functions:
     - used by other class members
