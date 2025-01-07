@@ -25,7 +25,7 @@ _🌼 needs extra explanation_
 
 ## Learning steps
 
-📗 Syntax
+📗 Basics
 - std::cout vs printf
 - loop, conditionals, data types
 
@@ -57,7 +57,7 @@ T add (T a, T b) {
 
 ---
 
-### 📗 Syntax
+### 📗 Basics
 - std::cout vs printf (i/o)
 - loop, conditionals, data types
 #### Input/Output
@@ -121,6 +121,42 @@ for (int val : vec) {  // Modern C++11+
     std::cout << val << " ";
 }
 ```
+#### Passings arguments
+General methods
+- Pass by value `void function(Type arg);`
+   - a copy is created, you don't want to change the original value.
+   -
+- Pass by reference `void function(Type &arg);`
+  - modify the original value
+  - 
+- Pass by constant reference `void function(const Type &arg);`
+  - read-only. prevent modification without creating a copy.
+- Pass by pointer `void function(Type *arg);`
+  - null pointers are available, your logic asks for pointers.
+- Pass by Rvalue Reference (C++11+) `void function(Type &&arg);`
+  - for handling temporary objects efficiently
+
+Best practices by type
+- primitive types (int, float, char) 
+  - pass by value
+  - need to modify the original value? by pointer or reference
+- Large objects (string, vector, custom classes)
+  - read-only -> by const ref
+  - modify -> by ref
+  - avoid pass by value - copies are expensive
+- Arrays - by pointer or ref (`int (&arr)[5]`). Consider std::vector or std::array.
+- Functions - by pointer or use `std::function`
+
+Scenarios
+- Function doesn’t modify the argument -> Pass by constant reference (`const &`).
+- Function modifies the argument -> Pass by reference (&) or pointer (*).
+- Working with small, lightweight data types -> Pass by value.
+- Working with large, expensive-to-copy types -> Pass by constant reference (`const &`).
+- Handling temporary objects (C++11+) -> Pass by rvalue reference (&&).
+- Accepting optional/nullable arguments -> Pass by pointer (*).
+- Working with arrays -> Pass by pointer or reference.
+
+
 ### 📗 OOP
 - classes, constructors, destructors, encapsulation, inheritance
 - polymorphism (virtual functions)
