@@ -64,6 +64,25 @@ std::string name = "Lily";
 ## 5. input and output
 Type-safe cin/cout for input/output. instead of printf and scanf
 
+## 6. `malloc` vs `new`. `free` vs `delete`
+Raw arrays.
+```c++
+// arrays
+int *ar = new int[n];
+delete [] ar;
+
+Obj *objs = new Obj[n];
+delete [] objs;
+
+
+// pointers
+char *p = new char;
+delele p;
+
+Obj *o = new Obj; // same as new Obj()
+```
+
+
 ## 6. OO features like constructors
 
 ---
