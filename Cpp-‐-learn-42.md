@@ -237,6 +237,9 @@ delete [] ints;
 delete [] objs;
 ```
 </details>
+
+
+
 ### mod01 - ex02
 - pointer - A pointer stores the memory address of a std::string.
 ```c++
