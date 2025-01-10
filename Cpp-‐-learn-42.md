@@ -261,6 +261,9 @@ Obj& ref = orig;            // Reference
 // any modification to ref changes orig
 
 ```
+- `char *&var` a reference of a pointer
+- `char &*var` a pointer of a reference
+
 ### mod01 - ex03 - using references
 
 - return a constant type: `const int func();`
