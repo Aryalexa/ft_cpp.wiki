@@ -148,12 +148,17 @@ obj->func();
 this->func();
 ```
 #### using member-function pointers
-Declaration
 ```c++
 // declare: <ReturnType (ClassName::*PointerName)(FunctionArgs);>
 int (MyClass::*func)(string arg1); // now you can use func as a pointer.
+
+// typedef + declare
+typedef int (MyClass::*MyClassFunc)(string s);
+MyClassFunc func;
+
 // assign
 func = &MyClass::funcA;
+
 // call from and instance
 (obj.*func)("as");
 
