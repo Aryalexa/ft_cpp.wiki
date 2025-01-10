@@ -228,13 +228,20 @@ ob1.doSth();
 ```c++
 int *ints = new int[N];
 MyClass *objs = new MyClass[N]; // allocates mem and calls default constr (no params)
-// MyClass *os = new MyClass("hi")[N]; // FAILS - you cannot call a constr w params. ALT: create an array of pointers Obj** ptrs = new Obj*[N]; and then init each one.
-
 objs[0]->doSth();
+
+// Obj *array = new Obj("hi")[N]; // FAILS - you cannot call a constr w params here
+// SOLUTION: alloc + placement-new init
+Obj* array = new Obj[N]; // Calls the default constructor for each Obj
+// Use placement-new to initialize each object with the param
+for (int i = 0; i < N; ++i) {
+    new (&array[i]) Obj(name); // Placement-new initializes each object
+}
 
 //dont forget to free mem with delete
 delete [] ints;
 delete [] objs;
+delete [] array;
 ```
 </details>
 
