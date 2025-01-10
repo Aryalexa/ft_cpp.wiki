@@ -306,7 +306,19 @@ else
 }
 fout.close();
 ```
-- string function members.
+- we can read chars (`char c; cin >> c;`), words (`string w; cin >> w;`) or lines (`string l; getline(cin, l);`)
+- string function members: find, substr, append, ...
+- "sed" (stream editor) refers to the Unix/Linux tool that replaces strings.
+- tests: bash tests
+```sh
+# if program returns 0, then success!
+if ./prog arg1; then
+  echo "ok";
+else
+  echo "fail";
+fi
+```
+### mod01 - ex05
 
 ### mod01 - ex06
 
