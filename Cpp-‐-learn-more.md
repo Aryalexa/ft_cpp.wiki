@@ -133,3 +133,41 @@ std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 cin.clear();
 cin.ignore(numeric_limits<streamsize>::max(), '\n');
 ```
+
+### Member-function pointers
+- function related with an instance of a class
+- used to store and invoke member functions of a class dynamically
+- dynamically: based on certain conditions, for example, in event-driven systems, callbacks, or when implementing the Strategy Design Pattern.🌼
+- unlike regular function pointers, member function pointers require an instance of the class (or a pointer to an instance) to call the function.
+
+```c++
+REVISAR - this is wrong
+// func is a member-function pointer
+obj.func();
+obj->func();
+this->func();
+```
+#### using member-function pointers
+Declaration
+```c++
+// declare: <ReturnType (ClassName::*PointerName)(FunctionArgs);>
+int (MyClass::*func)(string arg1); // now you can use func as a pointer.
+// assign
+func = &MyClass::funcA;
+// call from and instance
+(obj.*func)("as");
+
+// call via a pointer of an instance
+(objpointer->*func)("be");
+```
+#### use case: Callbacks or Strategy Patterns
+
+Strategy Pattern example
+- class Strategy
+  - 3 public functions that execute 3 different strategies.
+    - same structure
+- class Character
+  - Each character has a strategy: an private instance of Strategy
+  - publicly defines the type "member function pointer" valid to point to any of the strategies functions from the Strategy class.
+  - The character has a public function "attack" that receives as argument a member function pointer of the type we have just defined. 
+- when we create an instance of a character, they can call the attack function with any strategy, using the strategies functions addresses.
