@@ -278,6 +278,10 @@ Obj& ref = orig;            // Reference
 - a reference as a private member `private: int &member;` - it cannot be null/garbage so it should be initialized in the constructor. A pointer can be null or not being initialized.
 
 ### mod01 - ex04
+- program arguments
+- open, close, read and write files.
+
+- string function members.
 
 ### mod01 - ex06
 
