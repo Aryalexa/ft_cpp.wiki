@@ -322,7 +322,41 @@ else
 fi
 ```
 ### mod01 - ex05
+- logging: debug, info, warning, error
+- pointers to member functions.
 
+- enum
+  - Basic Enum: A simple set of named integer constants. You can assign custom values if needed.
+```c++
+enum DayOfWeek {
+    Sunday = 1,
+    Monday,
+    Tuesday,
+    Wednesday,
+    Thursday,
+    Friday,
+    Saturday
+};
+```
+
+- switch
+  - work over integral values (ints, enum, char, ..): one variable or expressions.
+  - more readable and easier to maintain than a long series of if-else statements
+  - potential for optimization: Many compilers can optimize switch statements using jump tables or binary search, especially when the switch is based on integer values or enumerations.
+  - Switch allows for fallthrough, meaning you can allow multiple cases to share the same block of code.
+```c++
+switch(lvl):
+  case CAT:
+  case DOG:
+    cout << "basic!" << endl;
+    break;
+  case ZEBRA:
+    cout << "you crazy" << endl;
+    break;
+  default:
+    cout << "unknown level" << endl;
+    break;
+```
 ### mod01 - ex06
 
 
