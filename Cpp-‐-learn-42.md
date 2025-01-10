@@ -277,10 +277,31 @@ Obj& ref = orig;            // Reference
 
 - a reference as a private member `private: int &member;` - it cannot be null/garbage so it should be initialized in the constructor. A pointer can be null or not being initialized.
 
-### mod01 - ex04
+### mod01 - ex04 - files and strings
 - program arguments
 - open, close, read and write files.
-
+```c++
+// open to read
+ifstream fin;
+fin.open("file.txt", ios::in)
+if (!fin) cout << "file not found!" << endl;
+else
+{
+  fin >> var;
+  if (fin.eof()) ... // EOF -> stop
+}
+fin.close();
+  
+// open to read
+ofstream fout;
+fout.open("file.txt", ios::out | ios::trunc) //ios::app for append
+if (!fout) cout << "file failed to be created" << endl;
+else
+{
+  fout << "writing in file" << endl;
+}
+fout.close();
+```
 - string function members.
 
 ### mod01 - ex06
