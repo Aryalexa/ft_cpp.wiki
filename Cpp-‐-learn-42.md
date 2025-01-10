@@ -285,20 +285,23 @@ Obj& ref = orig;            // Reference
 - program arguments
 - open, close, read and write files.
 ```c++
+#include <fstream>
+
 // open to read
 ifstream fin;
-fin.open("file.txt", ios::in)
+fin.open("file.txt", ios::in); // or just ifstream fin("file.txt", ios::in);
 if (!fin) cout << "file not found!" << endl;
 else
 {
   fin >> var;
-  if (fin.eof()) ... // EOF -> stop
+  while (cin >> var) ...
+  // Or check for EOF: fin.eof()
 }
 fin.close();
   
 // open to write
-ofstream fout;
-fout.open("file.txt", ios::out | ios::trunc) //ios::app for append
+ofstream fout; // or just ofstream fout("file.txt", ios::out | ios::trunc);
+fout.open("file.txt", ios::out | ios::trunc); //ios::app for append
 if (!fout) cout << "file failed to be created" << endl;
 else
 {
