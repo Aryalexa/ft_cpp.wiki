@@ -276,6 +276,7 @@ Obj& ref = orig;            // Reference
   - the function receives a reference to the original variable: we could modify it, we have access to its original address.
 
 - a reference as a private member `private: int &member;` - it cannot be null/garbage so it should be initialized in the constructor. A pointer can be null or not being initialized.
+- A reference cannot be reassigned once it is initialized. This makes it unsuitable for cases where the variable value is not provided at construction and needs to be set or changed later.
 
 ### mod01 - ex04 - files and strings
 - program arguments
