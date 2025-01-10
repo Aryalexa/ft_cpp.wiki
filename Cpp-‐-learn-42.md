@@ -247,7 +247,7 @@ delete [] array;
 
 
 
-### mod01 - ex02
+### mod01 - ex02 - pointers and references
 - pointer - A pointer stores the memory address of a std::string.
 ```c++
 Obj* ptr = &sth;           // Pointer
@@ -261,6 +261,23 @@ Obj& ref = orig;            // Reference
 // any modification to ref changes orig
 
 ```
+### mod01 - ex03 - using references
+
+- return a constant type: `const int func();`
+- constant function: `char func() const;`
+  - the object that calls this function can be a const
+  - it's guaranteed that the function cannot modify the object calling.
+- return a const reference: `const int &func() const;`
+  - common best practice when when exposing internal data to preserve encapsulation.
+  - a copy is not made -> efficient (reference)
+  - the user cannot modify the private variable -> safe (first const)
+  - the programmer ensures this function does not modify the calling object -> safe (second const)
+- a reference as a function argument `void func(int &arg);`
+  - the function receives a reference to the original variable: we could modify it, we have access to its original address.
+
+- a reference as a private member `private: int &member;` - it cannot be null/garbage so it should be initialized in the constructor. A pointer can be null or not being initialized.
+
+### mod01 - ex04
 
 ### mod01 - ex06
 
