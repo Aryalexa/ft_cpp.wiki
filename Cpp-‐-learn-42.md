@@ -196,6 +196,61 @@ public:
 Memory allocation, pointers to members, references, switch statement
 
 ### mod01 - ex00
+- new + delete for pointers
+- `new` allocates dynamic memory (heap mem)
+
+```c++
+int *pi = new int;
+MyClass *po = new MyClass; // allocates mem and calls default constr (no params)
+MyClass *po2 = new MyClass("hi"); // allocates mem and calls corresponding constr
+
+po->doSth();
+
+//dont forget to free mem with delete
+delete pi;
+delete po;
+delete po2;
+```
+- local variables are automatically managed (stack mem)
+```c++
+// local variables
+MyClass ob1; // calls default constr
+MyClass ob2("bye"); // call corresponding constr
+
+ob1.doSth();
+```
+
+### mod01 - ex01
+- new + delete for arrays
+
+<details><summary>🔹 raw arrays</summary>
+
+```c++
+int *ints = new int[N];
+MyClass *objs = new MyClass[N]; // allocates mem and calls default constr (no params)
+// MyClass *os = new MyClass("hi")[N]; // FAILS - you cannot call a constr w params. ALT: create an array of pointers Obj** ptrs = new Obj*[N]; and then init each one.
+
+objs[0]->doSth();
+
+//dont forget to free mem with delete
+delete [] ints;
+delete [] objs;
+```
+</details>
+### mod01 - ex02
+- pointer - A pointer stores the memory address of a std::string.
+```c++
+Obj* ptr = &sth;           // Pointer
+// ptr contains the memory address
+// *ptr access the value stored in the address -> it dereferences the pointer to access or modify the value
+```
+- reference - A reference is an alias, meaning it refers directly to the original object.
+```c++
+Obj& ref = orig;            // Reference
+// ref works as orig
+// any modification to ref changes orig
+
+```
 
 ### mod01 - ex06
 
