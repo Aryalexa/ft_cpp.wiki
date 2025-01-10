@@ -323,7 +323,7 @@ fi
 ```
 ### mod01 - ex05
 - logging: debug, info, warning, error
-- pointers to member functions.
+- pointers to member functions -> [here](https://github.com/Aryalexa/ft_cpp/wiki/Cpp-%E2%80%90-learn-more#member-function-pointers)
 
 - enum
   - Basic Enum: A simple set of named integer constants. You can assign custom values if needed.
