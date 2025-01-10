@@ -292,7 +292,7 @@ else
 }
 fin.close();
   
-// open to read
+// open to write
 ofstream fout;
 fout.open("file.txt", ios::out | ios::trunc) //ios::app for append
 if (!fout) cout << "file failed to be created" << endl;
