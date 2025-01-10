@@ -181,7 +181,7 @@ Strategy Pattern example
 - a special form of the `new` operator.
 - allows you to construct an object at a specific memory location. It requires an address.
 ```c++
-Obj ptr = new (existing_memory) Obj(args...);
+Obj *ptr = new (existing_memory) Obj(args...);
 
 Obj *x = new Obj; // default constr
 new (x) Obj(arg); // init with another constr in the memory pointed by x.
