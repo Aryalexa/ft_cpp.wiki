@@ -71,7 +71,7 @@ Raw arrays.
 int *ar = new int[n];
 delete [] ar;
 
-Obj *objs = new Obj[n];
+Obj *objs = new Obj[n]; // default constructor only
 delete [] objs;
 
 
@@ -79,7 +79,7 @@ delete [] objs;
 char *p = new char;
 delele p;
 
-Obj *o = new Obj; // same as new Obj()
+Obj *o = new Obj; // same as new Obj() - default constructor only (no params)
 ```
 
 
