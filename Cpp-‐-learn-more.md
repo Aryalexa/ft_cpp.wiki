@@ -176,3 +176,18 @@ Strategy Pattern example
   - publicly defines the type "member function pointer" valid to point to any of the strategies functions from the Strategy class.
   - The character has a public function "attack" that receives as argument a member function pointer of the type we have just defined. 
 - when we create an instance of a character, they can call the attack function with any strategy, using the strategies functions addresses.
+
+### Placement-new initialization
+- a special form of the `new` operator.
+- allows you to construct an object at a specific memory location. It requires an address.
+```c++
+Obj ptr = new (existing_memory) Obj(args...);
+
+Obj *x = new Obj; // default constr
+new (x) Obj(arg); // init with another constr in the memory pointed by x.
+
+// allocate raw memory and construct the object directly
+void* rawMemory = operator new(sizeof(Obj)); // "operator new()" allocates mem
+Obj* z = new (rawMemory) Obj(arg);
+```
+- Using placement-new on an already constructed object effectively "replaces" it, but it does not clean up the old object's resources. You may need to explicitly call the destructor before reinitializing.
