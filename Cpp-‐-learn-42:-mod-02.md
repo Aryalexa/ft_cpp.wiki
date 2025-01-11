@@ -137,7 +137,9 @@ MyClass b = a; //declaration + assignation
   - It also, handles self-assignment gracefully.
 ```c++
 // prototype
-MyClass& operator=(const MyClass& other);
+MyClass &operator=(const MyClass& other);
+//definition
+MyClass &MyClass::operator=(const MyClass &other) {...}
 // call
 MyClass d;
 d = b; // assignation
