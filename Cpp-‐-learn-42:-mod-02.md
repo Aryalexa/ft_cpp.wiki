@@ -139,7 +139,8 @@ MyClass b = a; //declaration + assignation
 // prototype
 MyClass &operator=(const MyClass& other);
 //definition
-MyClass &MyClass::operator=(const MyClass &other) {...}
+MyClass &MyClass::operator=(const MyClass &other) 
+{...} // it returns itself: *this
 // call
 MyClass d;
 d = b; // assignation
