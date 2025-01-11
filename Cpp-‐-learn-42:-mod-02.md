@@ -10,6 +10,9 @@ Orthodox Canonical Form
 ### mod02 - ex00 - OrthCanForm
 
 #### Floating Point Numbers
+
+<details><summary>FP theory</summary>
+
 Strange behaviour
 - floating point numbers that look the same do not necessarily satisfy C's "==" test
 - Occasionally, mathematically sound formulae, when implemented using floating point, produce seemingly random or disappointingly inaccurate results.
@@ -34,6 +37,7 @@ Use
   - one of the truly nice things about floats is that when they overflow, you are conveniently left with +/-inf.
   - Sometimes the final result of a computation is smaller than some of the intermediate values involved; even though your final result is representable, you might overflow during an intermediate step. 
 
+</details>
 
 ### mod02 - ex01 - fixed-point numbers (2)
 ### mod02 - ex02 - fixed-point numbers (3)
