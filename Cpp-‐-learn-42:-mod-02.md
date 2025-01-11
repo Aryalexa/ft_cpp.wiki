@@ -66,6 +66,7 @@ Printing
 Components
 1. Default Constructor
   - Initializes an object when no arguments are provided.
+  - Initializes members to default values.
 ```c++
 // prototype
 MyClass();
@@ -75,13 +76,15 @@ MyClass a;
 
 2. Destructor
   - Cleans up resources when the object goes out of scope.
+  - Cleans up the allocated memory (`delete[] data`).
 ```c++
 // prototype
 ~MyClass();
 ```
 
 3. Copy Constructor
-  - Defines how an object is copied from another object during initialization (e.g., A a = b).
+  - Defines how an object is copied from another object during initialization (e.g., `A a = b`).
+  - Ensures that the two objects are independent.
 ```c++
 // prototype
 MyClass(const MyClass& other);
@@ -91,6 +94,9 @@ MyClass b = a; //declaration + assignation
 
 4. Copy Assignment Operator
   - Defines how an object is assigned the value of another object after being initialized (e.g., a = b).
+  - First, it cleans up the current object’s resources.
+  - Then, allocates new memory and copies the contents of the source object (other).
+  - It also, handles self-assignment gracefully.
 ```c++
 // prototype
 MyClass& operator=(const MyClass& other);
@@ -103,7 +109,7 @@ d = b; // assignation
   - Transfers ownership of resources from one object to another during initialization (e.g., `A a = std::move(b)`).
 
 5.2. Move Assignment Operator (C++11 and later)
-  - Transfers ownership of resources from one object to another during assignment (e.g., a = std::move(b)).
+  - Transfers ownership of resources from one object to another during assignment (e.g., `a = std::move(b)`).
 
 
 </details>
