@@ -10,6 +10,8 @@ Orthodox Canonical Form
 Or "Rule of 5", being the fifth:
 - Move Assignment Operator (C++11 and later)
 
+---
+
 ### mod02 - ex00 - OrthCanForm
 
 #### Floating Point Numbers
@@ -54,6 +56,42 @@ Printing
 
 </details>
 
+#### Fixed Point Number
+
+<details><summary>Fixed Point theory</summary>
+
+[Introduction to Fixed Point Number Representation (Berkeley)](https://web.archive.org/web/20231224143018/https://inst.eecs.berkeley.edu/~cs61c/sp06/handout/fixedpt.html)
+
+The fixed point representation of real numbers. 
+- The use of fixed point data type is used widely in digital signal processing (DSP) and game applications, where performance is sometimes more important than precision.
+- Fixed point arithmetic is much faster than floating point arithmetic.
+- a close relative to integer representation
+- benefit: they are as straight-forward and efficient as integers arithmetic in computers. We can reuse all the hardware built to for integer arithmetic to perform real numbers arithmetic using fixed point representation.
+- disadvantage: loss of range and precision when compare with floating point number representations.
+
+The Binary Point
+- A binary point is like the decimal point in a decimal system.
+- It acts as a divider between the integer and the fractional part of a number.
+- All digits (or bits) to the left of the binary point carries a weight of 2^0, 2^1, 2^2, and so on. 
+- And digits (or bits) on the right of binary point carries a weight of 2^-1, 2^-2, 2^-3, and so on.
+
+Shifting
+- Shifting right the number == dividing by 2. So, we have 53 (110101) and 26.5 (11010.1).
+- Shifting a number to the left by 1 bit multiplies the number by 2.
+
+Representation
+- We will define a parametrized class
+- The fixed point type will need two parameters `fixed<w,b>`
+  - width - number of bits of the representation
+  - binary point position (0 being the least significant bit; if b==0 then no fractional part)
+- Using 2's complement for negative numbers.
+  - 1011 -> -5 and  101.1 -> -2.5
+  - 0101 -> 5 and 010.1 -> 2.5
+- Then the class fixed<8,1> contains fractions where the fractional part is only precise to a quantum of 0.5.
+
+
+
+</details>
 
 #### Orthodox Canonical Form
 
@@ -113,6 +151,9 @@ d = b; // assignation
 
 
 </details>
+
+- parametrized classes and templates
+
 
 ### mod02 - ex01 - fixed-point numbers (2)
 ### mod02 - ex02 - fixed-point numbers (3)
