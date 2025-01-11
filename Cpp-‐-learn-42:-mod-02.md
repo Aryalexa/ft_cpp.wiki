@@ -135,6 +135,7 @@ MyClass b = a; //declaration + assignation
   - First, it cleans up the current object’s resources.
   - Then, allocates new memory and copies the contents of the source object (other).
   - It also, handles self-assignment gracefully.
+  - Returning *this allows chaining of assignments. `Cl a, b, c; a = b = c;` c -> b -> a.
 ```c++
 // prototype
 MyClass &operator=(const MyClass& other);
