@@ -35,9 +35,21 @@ Use
 ```
 - **overflow**
   - one of the truly nice things about floats is that when they overflow, you are conveniently left with +/-inf.
-  - Sometimes the final result of a computation is smaller than some of the intermediate values involved; even though your final result is representable, you might overflow during an intermediate step. 
+  - Sometimes the final result of a computation is smaller than some of the intermediate values involved; even though your final result is representable, you might overflow during an intermediate step.
+- **loss of significance**
+  - these refer to situations where you end up inadvertently losing precision (discarding information) and potentially ending up with laughably bad results.
+  - be careful when you want to subtract two numbers that are very close to each other,
+  - also when summing a series of numbers. If some terms of your series are around an epsilonth (FP epsilon) of other terms their contribution is effectively lost if the bigger terms are added first.
+- Little advice
+  - the way we often think about loss of precision problems is that a float gradually gets "corrupted" as you do more and more operations on it. 
+  - All I can say here is that you should avoid this and refresh the value if it's possible (`x+=inc` vs `x=n*inc`)   
+- You can use integers... if its rational, use a numerator and denominator until you need the the float result.
 
-</details>
+Printing
+- %f for floats and %e for scientific notation
+- but they usually do not behave like we want them to. [Here](https://www.cprogramming.com/tutorial/floating_point/understanding_floating_point_printing.html) is a nice `print_real` function.
+
+ </details>
 
 ### mod02 - ex01 - fixed-point numbers (2)
 ### mod02 - ex02 - fixed-point numbers (3)
