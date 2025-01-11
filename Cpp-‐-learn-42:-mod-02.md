@@ -16,7 +16,7 @@ Or "Rule of 5", being the fifth:
 
 #### Floating Point Numbers
 
-<details><summary>FP theory</summary>
+<details><summary>...</summary>
 
 Strange behaviour
 - floating point numbers that look the same do not necessarily satisfy C's "==" test
@@ -58,7 +58,7 @@ Printing
 
 #### Fixed Point Number
 
-<details><summary>Fixed Point theory</summary>
+<details><summary>...</summary>
 
 [Introduction to Fixed Point Number Representation (Berkeley)](https://web.archive.org/web/20231224143018/https://inst.eecs.berkeley.edu/~cs61c/sp06/handout/fixedpt.html)
 
@@ -95,7 +95,7 @@ Representation
 
 #### Orthodox Canonical Form
 
-<details><summary>OCF theory</summary>
+<details><summary>...</summary>
 
 - It's a set of 4 special member functions (5 in C++11+)
 - they ensure proper behavior when dealing with resource management in a class (e.g., dynamic memory)
