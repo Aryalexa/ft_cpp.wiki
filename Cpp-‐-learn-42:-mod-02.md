@@ -187,6 +187,11 @@ std::ostream &operator<<(std::ostream &out, const MyClass &obj) const;
   - after defining <,>,>=,<= gives you can sort.
 - arithmetic operators return the class type, and do not change the calling obj.
 - increment and decrement operators -> change the calling obj.
+  - pre and post increment have almost the same signature. 
+    - pre is void and has no params
+    - post returns an obj of the class, it has a dummy int as param to distinguish both.
+  - pre: Increments the value before use. -> modifies the obj
+  - post: Increments the value after returning the previous state. -> creates a temp copy, modifies the obj, returns the copy.
 - epsilon: the smallest ep such as 1 + ep > 1
   - 1/2^W = 1/2^8 = 1/256
 
