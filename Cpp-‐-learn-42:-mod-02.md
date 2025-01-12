@@ -195,6 +195,16 @@ std::ostream &operator<<(std::ostream &out, const MyClass &obj) const;
 - epsilon: the smallest ep such as 1 + ep > 1
   - The last bit of the W bits as 1. EPS = 1 * 2^-W
   - 2^-W = 1/2^W
+- min and max.
+  - When overloading them, we need two versions for each. This way the object could be modifiable or not, min just choose the smaller.
+  - They need to be static: it is a class function (no instance-related)
+```c++
+// non-const reference (args and return)
+static Fixed &min(Fixed &o1, Fixed &o2);
 
+// const reference (args and return)
+static const Fixed &min(const Fixed &o1, const Fixed &o2);
+// -  the fn works in read-only contexts
+```
 ### mod02 - ex03 - BSP (binary space partitioning)
 
