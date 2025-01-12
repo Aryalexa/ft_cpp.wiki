@@ -166,7 +166,7 @@ d = b; // assignation
 
 
 ### mod02 - ex01 - fixed-point numbers (2)
-- shifting bits
+- shifting bits `<<`/`>>`
 - overload of operators
 - insertion operator `<<`: it inserts a representation into the output stream object passed as a parameter.
 ```c++
