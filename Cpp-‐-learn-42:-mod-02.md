@@ -193,7 +193,8 @@ std::ostream &operator<<(std::ostream &out, const MyClass &obj) const;
   - pre: Increments the value before use. -> modifies the obj
   - post: Increments the value after returning the previous state. -> creates a temp copy, modifies the obj, returns the copy.
 - epsilon: the smallest ep such as 1 + ep > 1
-  - 1/2^W = 1/2^8 = 1/256
+  - The last bit of the W bits as 1. EPS = 1 * 2^-W
+  - 2^-W = 1/2^W
 
 ### mod02 - ex03 - BSP (binary space partitioning)
 
