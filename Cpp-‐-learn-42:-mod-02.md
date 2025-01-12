@@ -180,13 +180,13 @@ std::ostream &operator<<(std::ostream &out, const MyClass &obj) const;
 //  - the second parameter changes to what we want to use with <<.
 ```
 ### mod02 - ex02 - fixed-point numbers (3)
-- more overload of operators
+- more overload of operators, this time within the class
 - comparison operators return a bool and should not change the calling object.
   - all operators should be implemented to be able to offer all comparisons.
   - we can define just a core set (`==`,`<`) and derive the rest `a!=b : !(a==b)` , ...
   - after defining <,>,>=,<= gives you can sort.
-- arithmetic operators return a number type, and do not change the calling obj.
-- increment and decrement operators -> change the calling obj value.
+- arithmetic operators return the class type, and do not change the calling obj.
+- increment and decrement operators -> change the calling obj.
 - epsilon: the smallest ep such as 1 + ep > 1
   - 1/2^W = 1/2^8 = 1/256
 
