@@ -166,6 +166,17 @@ d = b; // assignation
 
 
 ### mod02 - ex01 - fixed-point numbers (2)
+- shifting bits
+- overload of operators
+- insertion operator `<<`: it inserts a representation into the output stream object passed as a parameter.
+```c++
+// overload 
+std::ostream &operator<<(std::ostream &out, const MyClass &obj);
+//  - it should return the modified ostream object.
+//  - the second parameter changes to what we want to use with <<.
+
+
+```
 ### mod02 - ex02 - fixed-point numbers (3)
 ### mod02 - ex03 - BSP (binary space partitioning)
 
