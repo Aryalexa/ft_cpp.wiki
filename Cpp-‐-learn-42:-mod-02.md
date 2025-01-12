@@ -79,8 +79,12 @@ The Binary Point
 - And digits (or bits) on the right of binary point carries a weight of 2^-1, 2^-2, 2^-3, and so on.
 
 Shifting
-- Shifting right the number == dividing by 2. So, we have 53 (110101) and 26.5 (11010.1).
+- Shifting right the number one position == dividing by 2.
+- `num >> 1` means `num / 2`
 - Shifting a number to the left by 1 bit multiplies the number by 2.
+- `num << 3` means `num * 2^3`
+- Fixed point examples: 53 (110101) and 26.5 (11010.1).
+
 
 Representation
 - We will define a parametrized class
