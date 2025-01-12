@@ -167,16 +167,24 @@ d = b; // assignation
 
 ### mod02 - ex01 - fixed-point numbers (2)
 - shifting bits `<<`/`>>`
-- overload of operators
+- overload of operators `<retType> &operator<Symbol>() [const]`
+  - if the args should not change -> const (the arg)
+  - if you don't need a copy of the args -> reference
+  - if the operation should not change the obj calling -> const (the fn)
 - insertion operator `<<`: it inserts a representation into the output stream object passed as a parameter.
 ```c++
 // overload 
-std::ostream &operator<<(std::ostream &out, const MyClass &obj);
+std::ostream &operator<<(std::ostream &out, const MyClass &obj) const;
 //  - it should return the modified ostream object.
 //  - the second parameter changes to what we want to use with <<.
-
-
 ```
 ### mod02 - ex02 - fixed-point numbers (3)
+- more overload of operators
+- comparison operators return a bool and should not change the calling object.
+- arithmetic operators return a number type, and do not change the calling obj.
+- increment and decrement operators -> change the calling obj value.
+- epsilon: the smallest ep such as 1 + ep > 1
+  - 1/2^W = 1/2^8 = 1/256
+
 ### mod02 - ex03 - BSP (binary space partitioning)
 
