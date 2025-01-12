@@ -175,7 +175,7 @@ d = b; // assignation
 ```c++
 // overload 
 std::ostream &operator<<(std::ostream &out, const MyClass &obj) const;
-//  - it should return the modified ostream object.
+//  - it should return a reference: the modified ostream object. 
 //  - the second parameter changes to what we want to use with <<.
 ```
 ### mod02 - ex02 - fixed-point numbers (3)
