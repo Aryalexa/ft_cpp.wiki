@@ -167,7 +167,8 @@ d = b; // assignation
 
 ### mod02 - ex01 - fixed-point numbers (2)
 - shifting bits `<<`/`>>`
-- overload of operators `<retType> &operator<Symbol>() [const]`
+- overload of operators `<retType> [&]operator<Symbol>() [const]`
+  - it can return a variable or a reference (&).
   - if the args should not change -> const (the arg)
   - if you don't need a copy of the args -> reference
   - if the operation should not change the obj calling -> const (the fn)
