@@ -11,6 +11,9 @@ Or "Rule of 5", being the fifth:
 - Move Assignment Operator (C++11 and later)
 
 ---
+- parametrized classes and templates
+
+---
 
 ### mod02 - ex00 - OrthCanForm
 
@@ -156,7 +159,6 @@ d = b; // assignation
 
 </details>
 
-- parametrized classes and templates
 
 
 ### mod02 - ex01 - fixed-point numbers (2)
