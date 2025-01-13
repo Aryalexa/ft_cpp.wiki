@@ -166,6 +166,9 @@ d = b; // assignation
 
 
 ### mod02 - ex01 - fixed-point numbers (2)
+
+<details><summary>...</summary>
+
 - shifting bits `<<`/`>>`
 - overload of operators `<retType> [&]operator<Symbol>() [const]`
   - it can return a variable or a reference (&).
@@ -179,7 +182,14 @@ std::ostream &operator<<(std::ostream &out, const MyClass &obj) const;
 //  - it should return a reference: the modified ostream object. 
 //  - the second parameter changes to what we want to use with <<.
 ```
+
+</details>
+
+
 ### mod02 - ex02 - fixed-point numbers (3)
+
+<details><summary>...</summary>
+
 - more overload of operators, this time within the class
 - comparison operators return a bool and should not change the calling object.
   - all operators should be implemented to be able to offer all comparisons.
@@ -206,5 +216,12 @@ static Fixed &min(Fixed &o1, Fixed &o2);
 static const Fixed &min(const Fixed &o1, const Fixed &o2);
 // -  the fn works in read-only contexts
 ```
+</details>
+
 ### mod02 - ex03 - BSP (binary space partitioning)
 
+<details><summary>...</summary>
+
+Rosources
+- 
+</details>
