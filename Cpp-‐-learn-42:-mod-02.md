@@ -230,4 +230,6 @@ Reference: https://www.physicsforums.com/threads/calculating-if-a-point-is-insid
 
 I changed the equation of the line from ax+by+c=0 to mx+n-y=0 and it works.
 
+More direct: https://stackoverflow.com/questions/2049582/how-to-determine-if-a-point-is-in-a-2d-triangle + https://math.stackexchange.com/questions/51326/determining-if-an-arbitrary-point-lies-inside-a-triangle-defined-by-three-points
+
 </details>
