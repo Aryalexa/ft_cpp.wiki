@@ -20,6 +20,7 @@ public ➡ | public | protected | private
 protected ➡ | protected | protected | private
 private ➡ | Not accessible | Not accessible | Not accessible
 
+Use public inheritance for "is-a" relationships.
 
 ### Types
 Single, multiple, multilevel, hierarchical, hybrid
@@ -69,12 +70,65 @@ The derived class can redefine functions of the base class. To achieve this:
 - In C++11 and later, use the override keyword for clarity
 
 
-Virtual keyword - polymorphism
+### polymorphism
+- it allows you to use a single interface to represent different types of objects.
+#### types
+- Compile-Time Polymorphism (Static Binding):
+  - Achieved via function overloading and operator overloading.
+  - The function to call is determined at compile-time.
+```c++
+printer.print(42);            // Calls print(int)
+printer.print("Hello");       // Calls print(string)
+```
+
+- Runtime Polymorphism (Dynamic Binding):
+  - Achieved via virtual functions.
+  - The function to call is determined at runtime based on the type of the object, not the type of the pointer or reference.
+```c++
+class Animal {
+public:
+    virtual void sound() const {
+        std::cout << "Animal makes a sound\n";
+    }
+};
+...
+
+Dog dog;
+Cat cat;
+
+makeAnimalSound(dog); // Output: Dog barks
+makeAnimalSound(cat); // Output: Cat meows
+```
+
+### Virtual keyword
+Use the `virtual` keyword in the base class to enable polymorphism.
+When a member function is declared as virtual, the function to call is determined at runtime based on the type of the object, not the type of the pointer/reference.
+
+- If you’re using polymorphism, the base class should always have a virtual destructor to ensure that the derived class destructor is called when deleting an object through a base class pointer.
+```c++
+int main() {
+    Base* ptr = new Derived();
+    delete ptr; // Calls both Derived and Base destructors
+    return 0;
+}
+```
+
+### Diamond inheritance
+well-known problem in C++ caused by multiple inheritance, where a derived class inherits from two base classes that both derive from a common base class. This can lead to ambiguity and inefficiency, but C++ provides mechanisms to resolve these issues.
+```
+     A
+   /   \
+  B     C
+   \   /
+    D
+```
+- A is the common base class.
+- B and C inherit from A.
+- D inherits from both B and C.
+
+When D tries to access members of A, ambiguity arises because it is unclear which copy of A (from B or C) should be used.
 
 
 
-
-Diamond inheritance
-
-Variable shadowing
+### Variable shadowing
 
