@@ -120,7 +120,7 @@ well-known problem in C++ caused by multiple inheritance, where a derived class 
    /   \
   B     C
    \   /
-    D
+     D
 ```
 - A is the common base class.
 - B and C inherit from A.
@@ -128,7 +128,48 @@ well-known problem in C++ caused by multiple inheritance, where a derived class 
 
 When D tries to access members of A, ambiguity arises because it is unclear which copy of A (from B or C) should be used.
 
+#### Solutions to the Diamond Problem
 
+<details><summary>Virtual Inheritance</summary>
+
+C++ provides **virtual inheritance** to ensure that only one copy of the common base class (A) is inherited, regardless of how many times it is included in the hierarchy.
+```c++
+class A {} // show() function
+class B : virtual public A {};
+class C : virtual public A {};
+class D : public B, public C {};
+
+D d;
+d.show(); // works! No ambiguity; only one copy of A exists.
+```
+With virtual public A, both B and C share the same instance of A.
+When D is created, there is only one copy of A in the memory.
+
+- In virtual inheritance, the most derived class (e.g., D in this case) is responsible for initializing the common base class. The intermediate classes do not construct the virtual base class, even if their constructors are executed.
+
+```c++
+D() : A(42) {}
+```
+</details>
+
+<details><summary>Explicit Scope Resolution</summary>
+
+If you don’t want to use virtual inheritance, you can explicitly specify which base class’s version of A you want to use.
+
+```
+class A {} // show() function
+class B : public A {};
+class C : public A {};
+class D : public B, public C {};
+
+D d;
+d.B::show(); // Calls A::show() from B's branch
+d.C::show(); // Calls A::show() from C's branch
+
+```
+While this resolves ambiguity, it's not ideal because it bypasses polymorphism and introduces tight coupling to specific base classes.
+
+</details>
 
 ### Variable shadowing
 
