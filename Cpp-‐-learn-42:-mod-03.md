@@ -1,4 +1,4 @@
-Inheritance
+## Inheritance
 
 Basics
 
@@ -24,7 +24,7 @@ private ➡ | Not accessible | Not accessible | Not accessible
 ### Types
 Single, multiple, multilevel, hierarchical, hybrid
 
-```
+```c++
 // multiple - use with caution as it can lead to ambiguity and complexity
 class Parent1 { /*...*/ };
 class Parent2 { /*...*/ };
