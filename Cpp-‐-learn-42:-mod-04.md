@@ -15,22 +15,8 @@ printer.print("Hello");       // Calls print(string)
 - Runtime Polymorphism (Dynamic):
   - Achieved via inheritance and virtual functions.
   - The function to call is determined at runtime based on the type of the object, not the type of the pointer or reference. Resolved at runtime through dynamic dispatch.
-  - Requires the use of a 'vtable' (virtual table) and is the basis for subtype polymorphism.
-```c++
-class Animal {
-public:
-    virtual void sound() const {
-        std::cout << "Animal makes a sound\n";
-    }
-};
-...
+  - Requires the use of a 'vtable' (virtual table) and is the basis for **subtype polymorphism**.
 
-Dog dog;
-Cat cat;
-
-makeAnimalSound(dog); // Output: Dog barks
-makeAnimalSound(cat); // Output: Cat meows
-```
 
 #### Subtype Polymorphism
 - a specific kind of dynamic polymorphism where a derived class can be treated as its base class. 
@@ -48,11 +34,12 @@ Examples: Figure -> Circle, Rectangle. Animal -> Lion, Bird.
 ```c++
 int main() {
     Base* ptr = new Derived();
+    ptr->doSth(); // calls the Derived method
     delete ptr; // Calls both Derived and Base destructors
     return 0;
 }
 ```
-- If you’re using polymorphism, the base class should always have a virtual destructor to ensure that the derived class destructor is called when deleting an object through a base class pointer.
+- in this case, the base class should always have a virtual destructor to ensure that the derived class destructor is called when deleting an object through a base class pointer.
 
 ### `virtual` keyword
 <details><summary>virtual functions vs virtual inheritance</summary>
