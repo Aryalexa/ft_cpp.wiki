@@ -129,6 +129,10 @@ While this resolves ambiguity, it's not ideal because it bypasses polymorphism a
 
 ### Static casting
 
+Done at compiling time.
+
+The `&` in `static_cast<Base&>(x)` is critical because it ensures that you are casting x to a reference type (`Base&`) rather than making a copy of the object.
+
 `static_cast<Base&>(x)` is better than `(Base)(x)` (C-style).
 
 <details><summary>Reasons</summary>
