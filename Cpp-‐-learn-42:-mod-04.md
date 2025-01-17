@@ -36,10 +36,14 @@ int main() {
     Base* ptr = new Derived();
     ptr->doSth(); // calls the Derived method
     delete ptr; // Calls both Derived and Base destructors
+
+    Derived dObj;
+    Base& ref = dObj; // Reference to Base, referring to a Derived object
+    ref.doSth(); // Calls Derived::doSth() due to polymorphism
     return 0;
 }
 ```
-- in this case, the base class should always have a virtual destructor to ensure that the derived class destructor is called when deleting an object through a base class pointer.
+- in this case, the base class should always have a **virtual destructor** to ensure that the derived class destructor is called when deleting an object through a base class pointer.
 
 ### `virtual` keyword
 <details><summary>virtual functions vs virtual inheritance</summary>
