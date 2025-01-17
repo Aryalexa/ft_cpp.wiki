@@ -30,7 +30,7 @@ Key concepts
 > Subtype Polymorphism allows interface-based programming
 > - Functions can work with a base class interface without being aware of the derived class specifics.
 > - Promotes code extensibility and modularity.
-Examples: Figure -> Circle, Rectangle. Animal -> Lion, Bird.
+> Examples: `Figure` -> `Circle`, `Rectangle`. `Animal` -> `Lion`, `Bird`.
 ```c++
 int main() {
     Base* ptr = new Derived();
