@@ -1,19 +1,21 @@
 Subtype polymorphism, abstract classes, interfaces
 
 ### polymorphism
-- it allows you to use a single interface to represent different types of objects.
+- Polymorphism allows the same interface or method to be used for different types or in different ways. 
+- In C++, it’s primarily achieved through inheritance and virtual functions.
 #### types
-- Compile-Time Polymorphism (Static Binding):
-  - Achieved via function overloading and operator overloading.
-  - The function to call is determined at compile-time.
+- Compile-Time Polymorphism (Static):
+  - Achieved via function overloading, operator overloading, and template programming.
+  - Resolved at compile-time.
 ```c++
 printer.print(42);            // Calls print(int)
 printer.print("Hello");       // Calls print(string)
 ```
 
-- Runtime Polymorphism (Dynamic Binding):
-  - Achieved via virtual functions.
-  - The function to call is determined at runtime based on the type of the object, not the type of the pointer or reference.
+- Runtime Polymorphism (Dynamic):
+  - Achieved via inheritance and virtual functions.
+  - The function to call is determined at runtime based on the type of the object, not the type of the pointer or reference. Resolved at runtime through dynamic dispatch.
+  - Requires the use of a 'vtable' (virtual table) and is the basis for subtype polymorphism.
 ```c++
 class Animal {
 public:
@@ -30,11 +32,19 @@ makeAnimalSound(dog); // Output: Dog barks
 makeAnimalSound(cat); // Output: Cat meows
 ```
 
-### Virtual keyword
-Use the `virtual` keyword in the base class to enable polymorphism.
-When a member function is declared as virtual, the function to call is determined at runtime based on the type of the object, not the type of the pointer/reference.
+#### Subtype Polymorphism
+- a specific kind of dynamic polymorphism where a derived class can be treated as its base class. 
+- This allows objects of derived classes to be assigned to base class pointers or references, enabling runtime method overriding.
 
-- If you’re using polymorphism, the base class should always have a virtual destructor to ensure that the derived class destructor is called when deleting an object through a base class pointer.
+Key concepts
+- A base class pointer/reference can point to an object of a derived class.
+- To enable overriding in the derived class, the base class must declare its method as virtual.
+- At runtime, the type of the object (not the pointer/reference type) determines which implementation of a virtual function is called.
+
+> Subtype Polymorphism allows interface-based programming
+> - Functions can work with a base class interface without being aware of the derived class specifics.
+> - Promotes code extensibility and modularity.
+Examples: Figure -> Circle, Rectangle. Animal -> Lion, Bird.
 ```c++
 int main() {
     Base* ptr = new Derived();
@@ -42,3 +52,32 @@ int main() {
     return 0;
 }
 ```
+- If you’re using polymorphism, the base class should always have a virtual destructor to ensure that the derived class destructor is called when deleting an object through a base class pointer.
+
+### `virtual` keyword
+<details><summary>virtual functions vs virtual inheritance</summary>
+Virtual functions
+- `virtual void func();`
+- Virtual functions are resolved at runtime.
+- Allows different behavior for derived class objects, even when accessed through a base class reference/pointer.
+
+Virtual Inheritance
+- Solves the diamond problem in multiple inheritance.
+- ensures that derived classes like D only have one instance of A, avoiding ambiguity.
+- It deals with data member duplication and constructor ambiguity in diamond inheritance.
+- resolves in compile-time
+- `class GG : virtual public AA {};`
+```c++
+class A {
+public:
+    int x;
+};
+
+class B : virtual public A {};
+class C : virtual public A {};
+class D : public B, public C {};  // Only one shared instance of A is inherited
+```
+> Virtual functions focus on behavior (methods), while virtual inheritance focuses on data structure (instances of base classes).
+> - They are independent concepts but can coexist in a program.
+
+</details>
