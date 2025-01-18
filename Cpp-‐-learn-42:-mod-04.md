@@ -72,3 +72,5 @@ class D : public B, public C {};  // Only one shared instance of A is inherited
 > - They are independent concepts but can coexist in a program.
 
 </details>
+
+### copying: shallow and deep copies
