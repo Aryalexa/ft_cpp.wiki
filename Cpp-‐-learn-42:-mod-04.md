@@ -90,3 +90,19 @@ Performance	|Faster but riskier.	|Safer but slower (extra memory allocation).
 Issues	|Double-deletion, dangling pointers.	|None, as resources are independent.
 
 Use Deep Copy when your class involves dynamically allocated memory or other shared resources.
+
+
+### Abstract classes
+
+Abstract classes in C++ are classes designed to act as a base class and cannot be instantiated on their own. They are often used to define a common interface for a family of derived classes.
+- A class is considered abstract if it contains at least one pure virtual function. Using `= 0`.
+```c++
+class AbstractClass {
+public:
+    virtual void pureVirtualFunction() const = 0; // Pure virtual function
+};
+```
+- You cannot create objects of an abstract class directly.
+- If a derived class does not implement all pure virtual functions from its base class, it is also considered abstract and cannot be instantiated.
+- Always provide a **virtual destructor** in base classes to ensure proper cleanup.
+- Abstract classes are often used in polymorphism, where the base class provides a common interface for all derived classes.
