@@ -128,8 +128,12 @@ MyClass a;
 ```
 
 3. Copy Constructor
-  - Defines how an object is copied from another object during initialization (e.g., `A a = b`).
+  - Defines how an object is copied from another object during initialization (e.g., `A a = b` or `A c(a)`).
   - Ensures that the two objects are independent.
+  - A copy constructor should
+    - Initialize the new object using values from the original object.
+    - Ensure deep copying of dynamically allocated resources.
+    - Avoid shallow copying of pointers or references.
 ```c++
 // prototype
 MyClass(const MyClass& other);
