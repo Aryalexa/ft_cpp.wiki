@@ -3,6 +3,9 @@ Subtype polymorphism, abstract classes, interfaces
 ### polymorphism
 - Polymorphism allows the same interface or method to be used for different types or in different ways. 
 - In C++, it’s primarily achieved through inheritance and virtual functions.
+
+<details><summary>more</summary>
+
 #### types
 - Compile-Time Polymorphism (Static):
   - Achieved via function overloading, operator overloading, and template programming.
@@ -45,8 +48,12 @@ int main() {
 ```
 - in this case, the base class should always have a **virtual destructor** to ensure that the derived class destructor is called when deleting an object through a base class pointer.
 
+</details>
+
 ### `virtual` keyword
+
 <details><summary>virtual functions vs virtual inheritance</summary>
+
 Virtual functions
 - `virtual void func();`
 - Virtual functions are resolved at runtime.
