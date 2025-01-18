@@ -74,3 +74,11 @@ class D : public B, public C {};  // Only one shared instance of A is inherited
 </details>
 
 ### copying: shallow and deep copies
+
+Aspect	|Shallow Copy	|Deep Copy
+--|--|--
+Memory	|Copies pointers or references. |Allocates new memory and copies values.
+Resource Sharing |Shared between objects. |Each object has its own copy.
+Performance	|Faster but riskier.	|Safer but slower (extra memory allocation).
+Issues	|Double-deletion, dangling pointers.	|None, as resources are independent.
+
