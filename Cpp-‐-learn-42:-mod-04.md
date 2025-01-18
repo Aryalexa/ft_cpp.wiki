@@ -82,3 +82,4 @@ Resource Sharing |Shared between objects. |Each object has its own copy.
 Performance	|Faster but riskier.	|Safer but slower (extra memory allocation).
 Issues	|Double-deletion, dangling pointers.	|None, as resources are independent.
 
+Use Deep Copy when your class involves dynamically allocated memory or other shared resources.
