@@ -106,3 +106,20 @@ public:
 - If a derived class does not implement all pure virtual functions from its base class, it is also considered abstract and cannot be instantiated.
 - Always provide a **virtual destructor** in base classes to ensure proper cleanup.
 - Abstract classes are often used in polymorphism, where the base class provides a common interface for all derived classes.
+
+
+### dependencies
+Let's say
+- Class IChar (interface) uses class Mat.
+- Class Mat uses class IChar.
+
+This causes circular dependencies. Possible solutions
+- Use "Forward Declaration"
+  - use `class MyClass;` instead of `#include "MyClass.hpp"`
+  - allow you to tell the compiler that a class exists without including its full definition.
+  - Pointers and references can be used because they don't require knowledge of the full class definition.
+
+For this particular case:
+- Because IChar is an interface and has no implementation, we can use a forward declaration here `class Mat;`
+- When using a derived concrete class we use both include `#include "IChar.hpp"` and `#include "Mat.hpp"`
+- For class Mat, that only knows about the interface and no its concrete derived classes, we can use `#include "IChar.hpp"` so this way Mat can use IChar functions.
