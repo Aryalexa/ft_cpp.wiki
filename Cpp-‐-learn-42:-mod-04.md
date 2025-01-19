@@ -110,8 +110,8 @@ public:
 
 ### dependencies
 Let's say
-- Class IChar (interface) uses class Mat.
-- Class Mat uses class IChar.
+- Class `IChar` (interface) uses class `Mat`.
+- Class `Mat` uses class `IChar`.
 
 This causes circular dependencies. Possible solutions
 - Use "Forward Declaration"
@@ -120,6 +120,6 @@ This causes circular dependencies. Possible solutions
   - Pointers and references can be used because they don't require knowledge of the full class definition.
 
 For this particular case:
-- Because IChar is an interface and has no implementation, we can use a forward declaration here `class Mat;`
-- When using a derived concrete class we use both include `#include "IChar.hpp"` and `#include "Mat.hpp"`
-- For class Mat, that only knows about the interface and no its concrete derived classes, we can use `#include "IChar.hpp"` so this way Mat can use IChar functions.
+- Because `IChar` is an interface and has no implementation, we can use a forward declaration here `class Mat;`
+- When creating a derived concrete class of `IChar` we use both includes `#include "IChar.hpp"` (the base class) and `#include "Mat.hpp"` so that it can use `Mat` functions.
+- For class `Mat`, that only knows about the interface and no its concrete derived classes, we can use `#include "IChar.hpp"` so this way `Mat` can use `IChar` functions.
