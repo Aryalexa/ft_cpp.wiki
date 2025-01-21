@@ -59,3 +59,16 @@ int main() {
     return 0;
 }
 ```
+
+```c++
+class MyException : public std::exception {
+    private:
+        const char* message;
+    public:
+        explicit MyException(const char* msg) : message(msg) {}
+
+        const char* what() const noexcept override {
+            return message;
+        }
+    };
+```
