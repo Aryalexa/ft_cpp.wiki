@@ -11,7 +11,7 @@ namespace myNamespace {
 }
 ```
 
-- You can access namespaces
+- You can access namespaces elements
 ```c++
 myNamespace::myfunction();
 ```
@@ -25,7 +25,7 @@ using namespace myNamespace; // now you can use its elements without `myNamespac
 myfunction();
 ```
 - Use namespaces (`std`, custom) for code organization and to avoid name conflicts.
-- Avoid `using namespace` in headers or global scope for larger projects.
+- Avoid `using namespace` in headers or global scope for larger projects for exporting entire namespaces. Importing only some elements is ok.
 
 #### std lib's header files
 Example
