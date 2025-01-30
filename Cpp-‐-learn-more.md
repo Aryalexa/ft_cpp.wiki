@@ -36,10 +36,10 @@ myfunction();
 
 
 #### std lib's header files
-Example
-- `<cctype>` is part of the C++ Standard Library. 
-- It’s a C++ wrapper for the C <ctype.h> header, which provides similar functionality.
+Example of a header file
+- `<cctype>` is part of the C++ Standard Library.
 - `<cctype>` belongs to the Standard Library's header files for character handling.
+- It’s a C++ wrapper for the C <ctype.h> header, which provides similar functionality.
 - If you include `<ctype.h>` instead of `<cctype>`, the functions are in the global namespace.
 
 #### the `std` namespace
@@ -49,7 +49,7 @@ All standard library features are part of the std namespace
 ...
 std::cout << "Hello, World!" << std::endl;
 ```
-- To avoid writing std:: repeatedly, you can use `using namespace std;`. However, importing std globally is discouraged in large programs due to potential naming conflicts.
+- To avoid writing `std::` repeatedly, you can use `using namespace std;`. However, importing std globally is discouraged in large programs due to potential naming conflicts.
 
 ### Iterators: when to use them
 use them when
