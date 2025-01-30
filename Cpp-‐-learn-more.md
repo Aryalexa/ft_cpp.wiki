@@ -134,6 +134,8 @@ cin.clear();
 cin.ignore(numeric_limits<streamsize>::max(), '\n');
 ```
 
+> ⚠ be careful with the EOF as input (ctr-D)
+
 ### Member-function pointers
 - function related with an instance of a class
 - used to store and invoke member functions of a class dynamically
