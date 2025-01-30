@@ -28,6 +28,10 @@ myfunction();
 ```
 - Use namespaces (`std`, custom) for code organization and to avoid name conflicts.
 - Avoid `using namespace` in headers or global scope for larger projects. Importing only some elements is ok.
+- The placement for the `using`: (ie:  `using std::cout`)
+  - inside a function - limited scope
+  - at the top of a .cpp file
+    - avoid polluting header files, this pollutes global scope for all files that include the header.
 
 
 
