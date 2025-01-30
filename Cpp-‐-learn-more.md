@@ -197,3 +197,26 @@ void* rawMemory = operator new(sizeof(Obj)); // "operator new()" allocates mem
 Obj* z = new (rawMemory) Obj(arg);
 ```
 - Using placement-new on an already constructed object effectively "replaces" it, but it does not clean up the old object's resources. You may need to explicitly call the destructor before reinitializing.
+
+### Canonical Orthodox Form: copy-and-swap
+- copy-and-swap idiom for assignment
+  - swap the members of the class
+  - uses the swapped copy to destruct the original instance
+  - the parameter is passed by value (copy)
+  - advantages
+    - cleaner, safer, avoids redundant cleanup.
+    - avoid unnecessary delete operations
+- keep the copy constructor separate
+- using operator= inside the copy constructor: not very efficient.
+```c++
+// private member: int *data;
+MyClass(const MyClass &other) : data(new int(*other.data) {}
+MyClass &operator=(MyClass other) { // pass by value (copy)
+  std::swap(data, other.data);
+  return *this;
+  // other is destructed 
+}
+~MyClass() {
+  delete data;
+}
+```
