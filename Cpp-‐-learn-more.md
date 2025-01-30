@@ -217,7 +217,9 @@ Obj* z = new (rawMemory) Obj(arg);
 - using operator= inside the copy constructor: not very efficient.
 ```c++
 // private member: int *data;
-MyClass(const MyClass &other) : data(new int(*other.data) {}
+MyClass(const MyClass &other) :
+  data(new int(*other.data)
+{}
 MyClass &operator=(MyClass other) { // pass by value (copy)
   std::swap(data, other.data);
   return *this;
