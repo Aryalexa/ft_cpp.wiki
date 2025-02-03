@@ -206,17 +206,19 @@ Obj* z = new (rawMemory) Obj(arg);
 
 ### Canonical Orthodox Form: Best practices
 #### copy-and-swap
-- copy-and-swap idiom for assignment
+- copy-and-swap idiom for **assignment** (operator=)
   - swap the members of the class
   - uses the swapped copy to destruct the original instance
   - the parameter is passed by value (copy)
   - advantages
     - cleaner, safer, avoids redundant cleanup.
     - avoid unnecessary delete operations
-- keep the copy constructor separate
-- using operator= inside the copy constructor: not very efficient.
+- keep the **copy constructor** and **operator=** separate
+  - using operator= inside the copy constructor: not very efficient.
 ```c++
 // private member: int *data;
+
+// copy constructor
 MyClass(const MyClass &other) :
   data(new int(*other.data)
 {}
@@ -230,7 +232,7 @@ MyClass &operator=(MyClass other) { // pass by value (copy)
 }
 ```
 #### getters inside
-You should access members directly inside the **copy constructor** and **copy assignment operator**, rather than using getters.
+You should access members _directly_ inside the **copy constructor** and **copy assignment operator**, rather than using getters.
 - more efficient
 - more control - no no extra logic, unnecessary for copying.
 - consistency - replicate directly the object's internal state
