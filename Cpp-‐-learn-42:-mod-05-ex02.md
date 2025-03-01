@@ -119,4 +119,22 @@ protected:
 ### **Final Thoughts**
 **If in doubt, go with Alternative 2** – it follows the **Template Method Pattern**, which is a widely used OOP design principle for similar cases.  
 
-However, if you anticipate **future needs for flexibility**, Alternative 1 gives more control. 🚀
+However, if you anticipate **future needs for flexibility**, Alternative 1 gives more control.
+
+# Extra
+Better naming alternatives for `exec_concrete`, depending on clarity, readability, and convention.
+
+Common Naming Patterns
+
+|Alternative	|Why?|
+|---------------|----|
+|`executeImpl()`	|"Impl" (short for Implementation) is common for private/protected functions meant to be overridden.|
+|`doExecute()`	|"do" prefix is a convention for template methods, indicating the base class calls it.|
+|`onExecute()`	|Suggests a callback-style execution, often used when the function is triggered automatically.|
+|`performExecution()`	|More descriptive, ideal if `exec()` involves a process or workflow.|
+
+- If this follows the Template Method Pattern, `doExecute()` is the cleanest and most conventional.
+- If you prefer standard C++ naming practices, `executeImpl()` fits well.
+- If it's event-driven or an action, `onExecute()` makes sense.
+
+My choice: `doExecute()`
