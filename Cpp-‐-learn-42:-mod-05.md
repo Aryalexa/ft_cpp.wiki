@@ -59,7 +59,7 @@ int main() {
     return 0;
 }
 ```
-
+We can pass an argument (like a message) to the constructor for the class to use it when convenient.
 ```c++
 class MyException : public std::exception {
     private:
