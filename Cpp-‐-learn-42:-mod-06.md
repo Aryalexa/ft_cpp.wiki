@@ -1,7 +1,44 @@
 # Casting
-### Static casting
+conversion process wherein data can be changed from one type to another.
 
-Done at compiling time.
+- implicit conversions
+```cpp
+float f = my_int; // conversion triggered
+```
+- explicit conversions - the programmer decides
+```cpp
+float f = (float) my_int / 10;
+```
+
+🌳 In C++, there are four types of casting operators.
+- `static_cast` - normal type conversions
+- `const_cast` - adding or removing const
+- `reinterpret_cast` - low-level pointer manipulation
+- `dynamic_cast` - used for handling polymorphism
+
+🌳 C-Style Casting is unsafe
+
+It is available for backward compatibility, but it is considered unsafe and error-prone compared to C++'s more explicit casting mechanisms.
+- It can perform any of the following casts:
+  - `static_cast`
+  - `const_cast`
+  - `reinterpret_cast`
+  - and
+    - `void*` conversions
+    - base-to-derived and derived-to-base conversions, and 
+    - conversions that may involve risky assumptions about memory or object layout.
+- ⚠️ these casts are too general. The compiler cannot tell what type of cast you're performing, which creates ambiguity.
+- ⚠️ it can implicitly cast between types that should not be compatible, or between types that are only compatible in specific scenarios.
+- ⚠️ no automatic runtime checks (unlike dynamic_cast)
+- ⚠️ perform low-level manipulations of memory or pointers without restrictions (unlike reinterpret_cast), that can lead to segfaults, data corruption, undefined behavior. In C++, it’s recommended to avoid these low-level casts unless absolutely necessary, and even then, reinterpret_cast should be used with extreme caution.
+
+
+### Static casting
+```static_cast<type>(expression);```
+
+- Allows safe conversions between related types (e.g., base-to-derived class or numeric conversions).
+- Checks type compatibility at compile-time.
+- > Ensures type safety and will not allow invalid casts.
 
 The `&` in `static_cast<Base&>(x)` is critical because it ensures that you are casting x to a reference type (`Base&`) rather than making a copy of the object.
 
@@ -40,3 +77,18 @@ int main() {
 }
 ```
 </details>
+
+### Const casting
+`const_cast<type>(expression);`
+
+To put or remove the const-ness of a variable.
+
+If you find yourself using this cast, you should stop and rethink your design.
+
+### reinterpret_cast
+`reinterpret_cast<type>(expression);`
+
+- can convert from any built-in type to any other, and from any pointer type to another pointer type.
+- can convert between built in data types and pointers without any regard to type safety or const-ness.
+- This particular cast operator should be used only when absolutely necessary.
+
