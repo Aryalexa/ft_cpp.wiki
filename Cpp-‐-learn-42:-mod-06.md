@@ -92,3 +92,145 @@ If you find yourself using this cast, you should stop and rethink your design.
 - can convert between built in data types and pointers without any regard to type safety or const-ness.
 - This particular cast operator should be used only when absolutely necessary.
 
+reinterpret_cast is used for low-level casting. It allows you to cast between any two pointer or reference types (even types that aren't related through inheritance) and can be used to perform conversions that are normally unsafe or undefined. Essentially, reinterpret_cast allows you to tell the compiler to treat a piece of memory as if it were a different type.
+
+When to use reinterpret_cast:
+
+- Low-level casting: When you need to convert one pointer or reference type to another, regardless of their actual types. This is often used in cases like converting between different kinds of pointer types, or manipulating raw memory.
+- Interfacing with hardware or system libraries: If you're working with raw memory or interfacing with system-level APIs that require specific data types (e.g., casting a pointer to an integer type or a pointer to a struct).
+- Unsafe casting: If you need to cast between types that have no direct relationship (e.g., int* to char*, void* to a specific type of pointer).
+
+Example of reinterpret_cast:
+```cpp
+Copy
+int num = 42;
+char* ptr = reinterpret_cast<char*>(&num);  // Treats the memory of `num` as a `char*`
+
+// Let's print the bytes of `num` as characters
+for (int i = 0; i < sizeof(num); ++i) {
+    std::cout << ptr[i];  // This will output the raw byte values as characters
+}
+```
+Note: reinterpret_cast is a powerful but dangerous tool because it bypasses type safety. It can easily lead to undefined behavior if misused, so it should only be used when you're certain that the cast is valid.
+
+
+### dynamic_cast
+dynamic_cast is a safe runtime check that is used specifically for polymorphic types (i.e., types that have at least one virtual function). It allows you to cast between pointers or references of types in a class hierarchy, ensuring that the cast is valid at runtime.
+
+If you cast a pointer or reference to a base class to a derived class, dynamic_cast checks if the object being pointed to is actually of the derived class type (or a type that is further derived from it). If the cast is invalid (i.e., the object is not of the expected type), it returns nullptr (for pointers) or throws std::bad_cast (for references).
+
+When to use dynamic_cast:
+- Polymorphic types: Use dynamic_cast when you're dealing with polymorphic types (i.e., classes with virtual functions) and you need to perform safe downcasting.
+- Type-safety in casting: If you want to ensure that the cast is valid at runtime, dynamic_cast is the way to go. It avoids the potential undefined behavior that could result from incorrect casting with reinterpret_cast.
+- Cross-type casting within an inheritance hierarchy: When you need to cast from a base class to a derived class and are unsure whether the actual object is of the derived type, dynamic_cast is used to check at runtime.
+
+
+## dynamic vs static
+Works with	
+- static: All types
+- dynamic: Only with pointers/references to polymorphic types (virtual methods)
+
+- Use static_cast when you're sure about the type at compile time and when working with related types (like between base/derived classes).
+- Use dynamic_cast when working with polymorphic types and you need to safely downcast or check the actual type of an object at runtime.
+
+### inheritance
+In the context of inheritance, static_cast and dynamic_cast are used to perform type conversions between base and derived classes. However, the way they work in these cases differs significantly. Here's a detailed comparison of how static casting and dynamic casting behave in inheritance scenarios:
+
+#### 1. Static Casting in Inheritance
+static_cast is used for conversions between related types (such as between base and derived classes). In the context of inheritance, static_cast can be used to:
+
+- Upcast (converting a pointer or reference of a derived class to a pointer or reference of a base class).
+- Downcast (converting a pointer or reference of a base class to a pointer or reference of a derived class), but only if you're sure about the type relationship at compile time.
+
+Example of static_cast in Inheritance:
+```cpp
+Copy
+class Base {
+public:
+    virtual void show() { std::cout << "Base class" << std::endl; }
+};
+
+class Derived : public Base {
+public:
+    void show() override { std::cout << "Derived class" << std::endl; }
+};
+
+int main() {
+    Derived d;
+    Base* b = &d; // Upcasting: Derived* to Base* (implicit)
+    
+    // Upcasting (derived class pointer to base class pointer)
+    Base* basePtr = static_cast<Base*>(&d); // OK, derived to base
+    
+    // Downcasting (base class pointer to derived class pointer)
+    Derived* derivedPtr = static_cast<Derived*>(basePtr); // OK if basePtr is actually pointing to a Derived
+    
+    derivedPtr->show(); // Outputs: Derived class
+}
+```
+- Upcasting (derived → base) is always safe and doesn't require any casting; it's implicit.
+- Downcasting (base → derived) can be unsafe if the object is not actually of the derived type. In such cases, using static_cast could result in undefined behavior or incorrect results.
+  - If you downcast from Base* to Derived*, and the object is not actually a Derived object, this will lead to undefined behavior because static_cast does not perform runtime type checking.
+
+#### 2. Dynamic Casting in Inheritance
+dynamic_cast is used for safe downcasting in inheritance hierarchies. It works with polymorphic classes (i.e., classes that have at least one virtual function). The key difference between dynamic_cast and static_cast in inheritance is that dynamic_cast performs runtime type checking and ensures that the cast is valid.
+
+- Upcasting with dynamic_cast works the same way as static_cast, but it’s usually unnecessary because it’s always safe and implicit.
+- Downcasting with dynamic_cast checks the actual type of the object at runtime and ensures that the cast is valid.
+
+Example of dynamic_cast in Inheritance:
+```cpp
+class Base {
+public:
+    virtual void show() { std::cout << "Base class" << std::endl; }
+    virtual ~Base() {}  // Virtual destructor to make the class polymorphic
+};
+
+class Derived : public Base {
+public:
+    void show() override { std::cout << "Derived class" << std::endl; }
+};
+
+int main() {
+    Base* basePtr = new Derived();
+    
+    // Upcasting (derived class pointer to base class pointer)
+    Base* upcastedBasePtr = dynamic_cast<Base*>(basePtr); // Implicit, works fine
+    
+    // Downcasting (base class pointer to derived class pointer)
+    Derived* downcastedDerivedPtr = dynamic_cast<Derived*>(basePtr); // Works fine
+
+    if (downcastedDerivedPtr) {
+        downcastedDerivedPtr->show(); // Outputs: Derived class
+    }
+
+    Base* anotherBasePtr = new Base();
+    Derived* invalidDowncast = dynamic_cast<Derived*>(anotherBasePtr); // Returns nullptr
+    if (!invalidDowncast) {
+        std::cout << "Invalid downcast" << std::endl;  // Will print "Invalid downcast"
+    }
+
+    delete basePtr;
+    delete anotherBasePtr;
+}
+```
+- Upcasting (derived → base) works just like static_cast, and it is implicit. You generally don’t need to use dynamic_cast for this, but it’s safe if used.
+- Downcasting (base → derived) with dynamic_cast checks the actual type of the object at runtime:
+  - If the cast is valid (the object is actually of the derived type), it returns a pointer to the derived class.
+  - If the cast is invalid (the object is not of the derived type), it returns nullptr (for pointers) or throws a std::bad_cast exception (for references). This is the key difference from static_cast, which doesn't do any runtime checks.
+
+Key Differences in Inheritance Scenarios:
+
+Aspect|	Static Cast (static_cast)	|Dynamic Cast (dynamic_cast)
+------|------------------------------|--------------------
+Upcasting	|Implicit, always safe	|Implicit, always safe
+Downcasting	|Unsafe if the object is not actually of the derived type; can lead to undefined behavior	|Safe with runtime checking; returns nullptr (for pointers) or throws std::bad_cast (for references) if the cast is invalid
+Works with	|Works with any type (no need for virtual methods)	|Works only with polymorphic types (classes with at least one virtual function)
+Performance	|Faster, no runtime overhead	|Slightly slower due to runtime checks
+Use case	|Use when you know the type at compile-time (e.g., when working with types that are related in the class hierarchy)	|Use when the actual type may vary at runtime, and you need safe downcasting (especially with polymorphic objects)
+
+
+Conclusion:
+- static_cast is used when you are certain about the type of the object, typically for upcasting or downcasting when you know the relationship between base and derived types at compile time.
+- dynamic_cast is safer when downcasting in inheritance hierarchies, especially when dealing with polymorphic classes, as it ensures the cast is valid at runtime and avoids undefined behavior.
+
