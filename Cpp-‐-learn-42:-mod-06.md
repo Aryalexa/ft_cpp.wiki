@@ -238,17 +238,20 @@ Conclusion:
 
 functions | purpose
 -- | --
-`stof`(C++11), `stod`(C++11), `stold`(C++11) | converts a string to a floating point value
-`strtof`, `strtod`, `strtold` | converts a byte string to a floating-point value
 `atof` | converts a byte string to a floating point value
+`stof`(C++11), `stod`(C++11), `stold`(C++11) | converts a string to a **floating point** value
+`strtof`(C++11), `strtod`, `strtold`(C++11) | converts a byte string to a floating-point value
+-- | --
+`atoi`, `atol`, `atoll`(C++11) | converts a byte string to an **integer** value
+`stoi`(C++11), `stol`(C++11), `stoll`(C++11) | converts a string to a signed integer
+`strtol`, `strtoll`(C++11) | converts a byte string to an integer value
 
-`atoi`, `atol`, `atoll`(C++11) | converts a byte string to an integer value
-`stoi`(C++11), `stol`(C++11), `stoll`(C++11) | converts a string to a signed integer(function)
-`stoul`(C++11), `stoull`(C++11) | converts a string to an unsigned integer(function)
-
+-- | --
 `from_chars`(C++17) | converts a character sequence to an integer or floating-point value
 
 ```c++
+double atof( const char* str ); // 🌺
+
 float       stof ( const std::string& str, std::size_t* pos = nullptr ); // (since C++11)
 double      stod ( const std::string& str, std::size_t* pos = nullptr ); // (since C++11)
 long double stold( const std::string& str, std::size_t* pos = nullptr ); // (since C++11)
@@ -256,8 +259,6 @@ long double stold( const std::string& str, std::size_t* pos = nullptr 
 float       strtof ( const char* str, char** str_end ); // (since C++11)
 double      strtod ( const char* str, char** str_end ); // 🌺
 long double strtold( const char* str, char** str_end ); // (since C++11)
-
-double atof( const char* str ); // 🌺
 
 int       atoi( const char* str ); // 🌺
 long      atol( const char* str ); // 🌺
