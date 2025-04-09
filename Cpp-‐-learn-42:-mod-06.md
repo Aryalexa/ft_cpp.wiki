@@ -245,7 +245,6 @@ functions | purpose
 `atoi`, `atol`, `atoll`(C++11) | converts a byte string to an **integer** value
 `stoi`(C++11), `stol`(C++11), `stoll`(C++11) | converts a string to a signed integer
 `strtol`, `strtoll`(C++11) | converts a byte string to an integer value
-
 -- | --
 `from_chars`(C++17) | converts a character sequence to an integer or floating-point value
 
