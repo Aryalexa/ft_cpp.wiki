@@ -264,5 +264,45 @@ long      atol( const char* str ); // 🌺
 long long atoll( const char* str ); // (since C++11)
 ```
 
+# Limits
+```c++
+#include <limits>
+// std::numeric_limits<int>::max()
+```
+Type | Max Value | Min (Most Negative) | Notes
+-- | -- | -- | --
+int | 2147483647 (INT_MAX) | -2147483648 (INT_MIN) | 32-bit on most systems
+long | 2147483647 or 9223372036854775807 | Depends on platform (32/64-bit) | Use std::numeric_limits<long>::max()
+float | 3.4028235e+38F | -3.4028235e+38F | ~6-7 digits precision
+double | 1.7976931348623157e+308 | -1.7976931348623157e+308 | ~15-17 digits precision
 
- 
+# Float and double
+
+- double uses 64 bits (~15-17 decimal digits of precision)
+- float uses 32 bits (~6-7 decimal digits of precision)
+
+Precision Loss
+- float has ~7 digits of precision
+- double has ~15
+
+### Big numbers
+`float` cannot store all the digits of a number too big (like for example, 999991111199999.0). 
+It will truncate or round, and in many cases, the result may become something completely different or even lose all the low-order digits.
+
+You should avoid converting big doubles to floats when:
+- Precision matters (e.g., in scientific/financial calculations)
+- You need to preserve all significant digits
+- You’re not sure how the rounding affects your logic
+
+### Conversion
+- Small double to float -> ✅ Usually safe: Within 6-7 digits
+- Big double to float -> ⚠️ Risky: Precision loss, rounding, or wrong values
+
+
+
+
+### Why use float?
+- Helps reduce memory usage or computation when precision isn’t critical.
+- When 
+
+
