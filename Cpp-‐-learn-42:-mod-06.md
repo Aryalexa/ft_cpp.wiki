@@ -298,11 +298,8 @@ You should avoid converting big doubles to floats when:
 - Small double to float -> ✅ Usually safe: Within 6-7 digits
 - Big double to float -> ⚠️ Risky: Precision loss, rounding, or wrong values
 
-
-
-
 ### Why use float?
 - Helps reduce memory usage or computation when precision isn’t critical.
-- When 
+- When working with libraries/APIs that require `float`.
 
 
