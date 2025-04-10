@@ -2,7 +2,7 @@
 A `struct` in C++ is almost identical to a class. 
 The main difference is default access level for its members :
 - class -> private
-- struct -> private
+- struct -> public
 
 All members:
 - Data members (variables)
