@@ -267,7 +267,11 @@ long long atoll( const char* str ); // (since C++11)
 # Limits
 ```c++
 #include <limits>
+// std::numeric_limits<int>::min()
 // std::numeric_limits<int>::max()
+// std::numeric_limits<float>::lowest()
+// std::numeric_limits<float>::max()
+
 ```
 Type | Max Value | Min (Most Negative) | Notes
 -- | -- | -- | --
