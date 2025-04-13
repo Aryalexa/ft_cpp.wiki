@@ -123,6 +123,20 @@ cmake .. && make && sudo make install
 <details><summary>
 🔹 headers
 </summary>
+Header files (.h).
+
+You should use each of each of your headers independently from others. Avoid the problem of double inclusion by adding include guards.
+
+- guards 
+```c++
+#ifndef MYCLASS_H    // Include Guard Start
+#define MYCLASS_H
+
+#include <string>    // Only include what's necessary
 ...
-You should use each of each of your headers independently from others. avoid the problem of double inclusion by adding include guards.
+
+#endif
+```
+- or `#pragma once` at the beginning of the file
+
 </details>
