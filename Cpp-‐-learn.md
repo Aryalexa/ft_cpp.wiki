@@ -60,7 +60,9 @@ T add (T a, T b) {
 ### 📗 Basics
 - std::cout vs printf (i/o)
 - loop, conditionals, data types
-#### Input/Output
+<details> <summary> 🔹 <h4>Input/Output: <code>std::cout</code> vs `printf` (i/o) </h4>
+</summary>
+
 C++ uses the iostream library for input/output (instead of printf and scanf).
 ```c++
 int x;
@@ -74,6 +76,8 @@ std::cout << "You entered: " << x << std::endl;
 #include <iomanip>  // For manipulators
 std::cout << std::fixed << std::setprecision(2) << 3.14159;  // Outputs 3.14
 ```
+</details>
+
 #### Loops
 - `for` loop, `while` loop, `do-while` loop
 ```c++
