@@ -45,9 +45,10 @@ void func(int *);
 func(NULL); // !! ambiguous, int or int*?
 func(nullptr);
 ``` 
+
 ## 3. Use STL containers
-Instead of war arrays.
-- `std::vector` for dynimic arrays
+Instead of raw arrays.
+- `std::vector` for dynamic arrays
 - `std::array` for fixed-size arrays
 - `std::deque`, `std::list`, ... 
 
@@ -55,31 +56,53 @@ Instead of war arrays.
 int arr[3] = {1,2,3};
 std::vector<int> arr = {1,2,3};
 ``` 
+
 ## 4. Use `std::string`
 ```c++
 char name[] = "Lily";
 std::string name = "Lily";
+
+name.c_str() // string returns its "char *" version
 ```
 
 ## 5. input and output
 Type-safe cin/cout for input/output. instead of printf and scanf
+```c++
+#include <iostream>
+
+...
+
+std::cout << "Hello!" << std::endl;
+
+```
+
 
 ## 6. `malloc` vs `new`. `free` vs `delete`
-Raw arrays.
+In C++, we use arrays (Raw arrays) with new and delete.
+Same for pointers.
+
 ```c++
-// arrays
+// array of ints
 int *ar = new int[n];
 delete [] ar;
 
+// array of objects
 Obj *objs = new Obj[n]; // default constructor only
 delete [] objs;
 
 
-// pointers
+// pointer to a char
 char *p = new char;
 delele p;
 
-Obj *o = new Obj; // same as new Obj() - default constructor only (no params)
+// pointer to an object
+Obj *o = new Obj; // same as new Obj() - the default constructor
+delete o;
+
+// pointer to an object
+Obj *o = new Obj(3, "hi"); // using a specific constructor
+delete o;
+
 ```
 
 
