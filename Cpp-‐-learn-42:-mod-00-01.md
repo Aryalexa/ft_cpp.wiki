@@ -23,6 +23,7 @@
 </details>
 
 
+- TTD - test-driven development
 
 
 
@@ -45,7 +46,6 @@ while (!(cin >> number) || number <= 0) { // check input and positive
 
 ### mod00 - ex02
 
-- TTD - test-driven development
 - typedef inside the class - 
 ```c++
 class Account {
