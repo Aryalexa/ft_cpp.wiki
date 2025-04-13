@@ -27,7 +27,7 @@ std::cout << std::fixed << std::setprecision(2) << 3.14159 << std::endl;  // Out
 </details>
 
 <details><summary> 
-🔹 loops
+<h4>🔹 loops</h4>
 </summary>
 
 #### Loops
