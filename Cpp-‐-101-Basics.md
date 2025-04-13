@@ -19,6 +19,17 @@ std::cout << "You entered: " << x << std::endl;
 - they are type-safe and more readable, no need for format specifiers
 
 #### read
+- what if the program expects an int but some letters are given? we have to protect us.
+
+```c++
+cout << "Enter a positive number: ";
+while (!(cin >> number) || number <= 0) { // check input and positive
+    cin.clear(); // reset error state of std::in
+    cin.ignore(1000, '\n'); //discard invalid chars in the input buffer..
+    // ..up to a newline, preventing an infinite loop
+    cout << "Invalid input. Please enter a positive number: ";
+}
+```
 
 
 #### write
@@ -137,3 +148,20 @@ int main(int argc, char* argv[]) {
  ...
 }
 ```
+
+### variables and functions
+- const
+- static
+
+### typedef
+
+### switch statement
+
+### pointers and references
+
+### memory allocation
+
+### files
+
+### enums
+
