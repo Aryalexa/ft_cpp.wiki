@@ -119,3 +119,10 @@ cmake .. && make && sudo make install
 ```
 
 </details>
+
+<details><summary>
+🔹 headers
+</summary>
+...
+You should use each of each of your headers independently from others. avoid the problem of double inclusion by adding include guards.
+</details>
