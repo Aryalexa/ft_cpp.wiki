@@ -123,7 +123,8 @@ cmake .. && make && sudo make install
 <details><summary>
 🔹 headers
 </summary>
-Header files (.h).
+
+### Header files (.h).
 
 You should use each of each of your headers independently from others. Avoid the problem of double inclusion by adding include guards.
 
@@ -139,4 +140,63 @@ You should use each of each of your headers independently from others. Avoid the
 ```
 - or `#pragma once` at the beginning of the file
 
+</details>
+
+
+<details><summary>
+🔹 namespaces 
+</summary>
+
+### Namespaces
+Namespaces allow you to organize code and avoid naming conflicts.
+
+- You can define your own namespaces.
+```c++
+namespace myNamespace {
+    int value = 42;
+    void myfunction() {
+       ...
+    }
+}
+```
+
+- You can access namespaces elements
+```c++
+myNamespace::myfunction();
+```
+
+- the `using` keyword. It can import an element from the namespace or the entire namespace.
+```c++
+// using
+using myNamespace::value; // now use just value
+std::cout << value << std::endl;
+
+// using namespace
+using namespace myNamespace; // now you can use its elements without `myNamespace::`
+myfunction();
+```
+- Use namespaces (`std`, custom) for code organization and to avoid name conflicts.
+- Avoid `using namespace` in headers or global scope for larger projects. Importing only some elements is ok.
+- The placement for the `using`: (ie:  `using std::cout`)
+  - inside a function - limited scope
+  - at the top of a .cpp file
+    - avoid polluting header files, this pollutes global scope for all files that include the header.
+
+
+
+#### std lib's header files
+Example of a header file
+- `<cctype>` is part of the C++ Standard Library.
+- `<cctype>` belongs to the Standard Library's header files for character handling.
+- It’s a C++ wrapper for the C <ctype.h> header, which provides similar functionality.
+- If you include `<ctype.h>` instead of `<cctype>`, the functions are in the global namespace.
+
+#### the `std` namespace
+All standard library features are part of the std namespace
+```c++
+#include <iostream>
+...
+std::cout << "Hello, World!" << std::endl;
+```
+- To avoid writing `std::` repeatedly, you can use `using namespace std;`. However, importing std globally is discouraged in large programs due to potential naming conflicts.
 </details>
