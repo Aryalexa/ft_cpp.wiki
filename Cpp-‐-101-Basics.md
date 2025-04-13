@@ -6,6 +6,7 @@
 
 > `std::cout` vs `printf`
 
+#### cin and cout
 C++ uses the iostream library for input/output (instead of `printf` and `scanf`).
 ```c++
 #include <iostream>
@@ -17,6 +18,10 @@ std::cout << "You entered: " << x << std::endl;
 ```
 - they are type-safe and more readable, no need for format specifiers
 
+#### read
+
+
+#### write
 ##### output format manipulation
 ```c++
 #include <iomanip>  // For manipulators
