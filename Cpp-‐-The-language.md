@@ -64,6 +64,7 @@ clang-format -style=Google -i myfile.cpp
 📙 C++ Standard Library
 - It is a collection of classes and functions provided by the C++ language to perform common tasks.
 - It is part of the C++ standard and every compliant compiler must provide it.
+- It includes
   - Utilities (iostream, string, tuples, math, time, ...)
   - Containers (vector, deque, map, ..) and Algorithms (`<algorithm>`).
 - The STL (Standard Template Library) is a subset of the C++ Standard Library focused on generic containers and algorithms, built using templates. (the data structures and algorithms toolbox inside the standard library)
