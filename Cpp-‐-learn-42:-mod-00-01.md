@@ -25,47 +25,6 @@
 
 
 
-### mod00 - ex00
-
-<details><summary>🔹 main + use of strings</summary>
-
-```c++
-#include <string>
-
-int main(){
-  std::string s = "hi";
-}
-```
-</details>
-
-<details><summary>🔹 upper case</summary>
-
-```c++
-#include <cctype> // for character functions: classification and conversion - If you include <ctype.h> instead of <cctype>, the functions are in the global namespace.
-c = std::toupper(c); // uppercase for a character
-```
-for traverse the string we can use the string methods `.length()` or `.size()`
-</details>
-
-<details><summary>🔹 print</summary>
-
-```c++
-#include <iostream>
-...
-std::cout << "my string: " << str << std::endl;
-```
-</details>
-
-<details><summary>🔹 program args</summary>
-
-```c++
-int main(int argc, char* argv[]) {
- ...
-}
-```
-- argc - argument count (including the program name)
-- argv - argument vector in a c-style string
-</details>
 
 
 ### mod00 - ex01
