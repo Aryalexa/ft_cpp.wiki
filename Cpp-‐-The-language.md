@@ -8,9 +8,11 @@ use any of the different tools available on the computer such as leaks, valgrind
 <details><summary>
 🔹 compilation
 </summary>
+
 ```sh
 c++ -Wall -Wextra -Werror main.cpp MyClass.cpp other.cpp
 ```
+
 - `c++` is often just a **symlink** to the default C++ compiler on your system. On most Linux systems, it points to g++. Clang for Mac.
 - flags `-Wall -Wextra -Werror` for warnings.
 
