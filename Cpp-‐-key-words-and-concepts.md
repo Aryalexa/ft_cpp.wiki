@@ -53,3 +53,15 @@ Obj* z = new (rawMemory) Obj(arg);
 ```
 - Using placement-new on an already constructed object effectively "replaces" it, but it does not clean up the old object's resources. You may need to explicitly call the destructor before reinitializing.
 </details>
+
+<details><summary>🔹 <code>typedef</code> inside the class</summary>
+Create an alias for the class. It can be used inside the class declaration and implementation, and outside too, because it is public.
+
+```c++
+class Account {
+public:
+	typedef Account    t; // declares an alias t for the class Account (type).
+    ...
+};
+```
+</details>
