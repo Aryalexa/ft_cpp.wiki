@@ -236,3 +236,15 @@ I changed the equation of the line from ax+by+c=0 to mx+n-y=0 and it works.
 More direct: https://stackoverflow.com/questions/2049582/how-to-determine-if-a-point-is-in-a-2d-triangle + https://math.stackexchange.com/questions/51326/determining-if-an-arbitrary-point-lies-inside-a-triangle-defined-by-three-points
 
 </details>
+
+
+### 📗 Advances topics
+- templates - generic code for multiple data types
+```c++
+template <typename T>
+T add (T a, T b) {
+  return a + b;
+}
+```
+- exceptions: try-catch for error handling
+- modern features (c++11+): move semantics, lambdas
