@@ -1,4 +1,5 @@
-# Floating Point Numbers
+# floating vs fixed
+### Floating Point Numbers
 
 <details><summary>...</summary>
 
@@ -40,7 +41,7 @@ Printing
 
 </details>
 
-# Fixed Point Number
+### Fixed Point Number
 
 <details><summary>...</summary>
 
