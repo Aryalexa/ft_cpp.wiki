@@ -1,6 +1,7 @@
+variables
 - data types
-
-
+- const
+- static
 
 <details><summary> 
 <h3>📗 loops</h3>
@@ -115,12 +116,6 @@ int main(int argc, char* argv[]) {
 }
 ```
 </details>
-
-### variables and functions
-- const
-- static
-
-### typedef
 
 ### switch statement
 - switch
