@@ -32,66 +32,6 @@ for (std::list<int>::iterator it = lst.begin(); it != lst.end(); ++it) {
 
 
 
-
-### default function args
-C++ allows default arguments in function declarations (not allowed in C)
-
-```c++
-#include <iostream>
-void greet(const std::string& name = "Guest") {
-    std::cout << "Hello, " << name << "!" << std::endl;
-}
-
-int main() {
-    greet();            // Outputs: Hello, Guest!
-    greet("Alice");     // Outputs: Hello, Alice!
-    return 0;
-}
-```
-
-### Function Overloading
-In C++, you can have multiple functions with the same name, provided they have different parameter types or numbers.
-```
-void print(int x) { ... }
-void print(double x) { ... }
-int main() {
-    print(10);    // Calls the int version
-    print(3.14);  // Calls the double version
-    return 0;
-}
-```
-### Auxiliar/helper functions inside classes
-Best Practices
-- Approaches: Static or Unnamed Namespace
-  - Adding the static keyword to the helper function makes it file-local, meaning its scope is restricted to the .cpp file. This prevents name clashes with functions in other files.
-  - Another way to restrict an auxiliary function to a single .cpp file is to use an unnamed namespace. This is considered more modern and idiomatic C++ compared to static.
-- Keep the Interface Minimal: Only include in the .h file what is part of the class's public or protected API. The .h file focuses only on the public interface of the class, making it easier to read and maintain.
-- Document: Even if the function is hidden in the .cpp file, document its purpose in comments to help maintainers understand its role.
-
-Is it really a helper function? When to Avoid This Approach
-- Reusability: If the auxiliary function needs to be reused in other .cpp files, you might need to declare it in a .h file or consider moving it to a utility namespace or class.
-- Testing: If the function needs to be tested independently, it must be declared and defined in a way that allows external access.
-
-### Cleaning the input buffer
-Use `std::cin.ignore()`/`std::cin.ignore(n, delim)`. 
-- it skips characters in the input buffer.
-- n: Maximum number of characters to ignore.
-- delim: Delimiter where it stops ignoring (default is '\n').
-
-Common uses
-- discard the remaining input on the current line
-```c++
-std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-```
-- If you switch between different input methods (e.g., cin/getline), you must clean the buffer to prevent leftover input from interfering.
-- If an invalid input is encountered (e.g., non-numeric input for an int), clear the error state with std::cin.clear() and clean the buffer
-```c++
-cin.clear();
-cin.ignore(numeric_limits<streamsize>::max(), '\n');
-```
-
-> ⚠ be careful with the EOF as input (ctr-D)
-
 ### Member-function pointers
 - function related with an instance of a class
 - used to store and invoke member functions of a class dynamically
@@ -134,6 +74,8 @@ Strategy Pattern example
   - publicly defines the type "member function pointer" valid to point to any of the strategies functions from the Strategy class.
   - The character has a public function "attack" that receives as argument a member function pointer of the type we have just defined. 
 - when we create an instance of a character, they can call the attack function with any strategy, using the strategies functions addresses.
+
+
 
 ### Placement-new initialization
 - a special form of the `new` operator.
