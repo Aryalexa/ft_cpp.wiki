@@ -1,5 +1,24 @@
 # memory allocation, pointers, references
 
+## memory 
+Memory in C++ is categorized into:
+
+- Static memory: Allocated at _compile time_ and persists throughout the program's execution.
+- Stack memory: **Automatically** managed; stores _local variables_.
+- Heap memory (_dynamic_ memory): Must be explicitly allocated and deallocated by the **programmer**.
+
+**Dynamic mem mngmt**: In C, you use `malloc` and `free` for dynamic memory allocation. In C++, you use `new` and `delete` for heap allocation.
+```c++
+// raw pointer example
+int* ptr = new int(42);  // Allocate memory for an integer
+std::cout << *ptr << std::endl;
+delete ptr;             // Free the allocated memory
+```
+- remember to delete every memory allocated with new
+- Prefer automatic memory management with containers like std::vector or smart pointers (C++11+).
+
+
+
 ## pointers
 - new + delete for pointers
 - `new` allocates dynamic memory (heap memory)
@@ -83,3 +102,9 @@ Obj& ref = orig;            // Reference
 
 - a reference as a private member `private: int &member;` - it cannot be null/garbage so it should be initialized in the constructor. A pointer can be null or not being initialized.
 - A reference cannot be reassigned once it is initialized. This makes it unsuitable for cases where the variable value is not provided at construction and needs to be set or changed later.
+
+# memory management: advance
+
+- RAII - destructors, closing files, releasing resources
+- Smart pointers (c++11+)
+- C++98 alt: handle raw pointers
