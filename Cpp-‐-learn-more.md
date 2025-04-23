@@ -174,3 +174,19 @@ You should access members _directly_ inside the **copy constructor** and **copy 
 - more control - no no extra logic, unnecessary for copying.
 - consistency - replicate directly the object's internal state
 - encapsulation is respected
+
+#### BSP (binary space partitioning)
+
+<details><summary>...</summary>
+
+> How are you given each side of the triangle? If you are given the vertices of the triangle you can write the line between two points in the form ax+ by+ c= 0. 
+> If a point is on one side of that line, ax+ by+ c will be larger than 0, if on the other, less than 0. For each line, check to see if the given point is on the same side as the third vertex. (check to see if ax+ by+ c has the same sign for both.) 
+> If the given point is on the same side of the line given by each pair of vertices as the third vertex, the the point is inside the triangle.
+
+Reference: https://www.physicsforums.com/threads/calculating-if-a-point-is-inside-outside-a-triangle-in-2d.158248/
+
+I changed the equation of the line from ax+by+c=0 to mx+n-y=0 and it works.
+
+More direct: https://stackoverflow.com/questions/2049582/how-to-determine-if-a-point-is-in-a-2d-triangle + https://math.stackexchange.com/questions/51326/determining-if-an-arbitrary-point-lies-inside-a-triangle-defined-by-three-points
+
+</details>
