@@ -1,4 +1,4 @@
-# floating vs fixed
+# floating and fixed
 ### Floating Point Numbers
 
 <details><summary>...</summary>
