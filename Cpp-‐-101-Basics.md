@@ -40,6 +40,26 @@ while (!(cin >> number) || number <= 0) { // check input and positive
 std::cout << std::fixed << std::setprecision(2) << 3.14159 << std::endl;  // Outputs 3.14
 ```
 
+#### Cleaning the input buffer
+Use `std::cin.ignore()`/`std::cin.ignore(n, delim)`. 
+- it skips characters in the input buffer.
+- n: Maximum number of characters to ignore.
+- delim: Delimiter where it stops ignoring (default is '\n').
+
+Common uses
+- discard the remaining input on the current line
+```c++
+std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+```
+- If you switch between different input methods (e.g., cin/getline), you must clean the buffer to prevent leftover input from interfering.
+- If an invalid input is encountered (e.g., non-numeric input for an int), clear the error state with std::cin.clear() and clean the buffer
+```c++
+cin.clear();
+cin.ignore(numeric_limits<streamsize>::max(), '\n');
+```
+
+> ⚠ be careful with the EOF as input (ctr-D)
+
 </details>
 
 <details><summary> 
