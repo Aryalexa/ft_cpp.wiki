@@ -70,3 +70,43 @@ std::cout << std::fixed << std::setprecision(2) << 3.14159 << std::endl;  // Out
 
 
 ### File i/o
+
+- open, close, read and write files.
+
+```c++
+#include <fstream>
+
+// open to read
+ifstream fin;
+fin.open("file.txt", ios::in); // or just ifstream fin("file.txt", ios::in);
+if (!fin) cout << "file not found!" << endl;
+else
+{
+  fin >> var;
+  while (cin >> var) ...
+  // Or check for EOF: fin.eof()
+}
+fin.close();
+  
+// open to write
+ofstream fout; // or just ofstream fout("file.txt", ios::out | ios::trunc);
+fout.open("file.txt", ios::out | ios::trunc); //ios::app for append
+if (!fout) cout << "file failed to be created" << endl;
+else
+{
+  fout << "writing in file" << endl;
+}
+fout.close();
+```
+- we can read chars (`char c; cin >> c;`), words (`string w; cin >> w;`) or lines (`string l; getline(cin, l);`)
+- string function members: find, substr, append, ...
+- "sed" (stream editor) refers to the Unix/Linux tool that replaces strings.
+- tests: bash tests, diff command, ..
+```sh
+# if program or command returns 0, then success!
+if ./prog arg1; then
+  echo "ok";
+else
+  echo "fail";
+fi
+```
