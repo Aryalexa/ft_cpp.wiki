@@ -77,6 +77,12 @@ Representation
   - 0101 -> 5 and 010.1 -> 2.5
 - Then the class fixed<8,1> contains fractions where the fractional part is only precise to a quantum of 0.5.
 
-
-
 </details>
+
+
+
+- shifting bits `<<`/`>>`
+
+- epsilon: the smallest ep such as 1 + ep > 1
+  - The last bit of the W bits as 1. EPS = 1 * 2^-W
+  - 2^-W = 1/2^W
