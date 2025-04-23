@@ -1,8 +1,12 @@
-### 📗 Input/Output (i/o)
+## 📗 I/O streams
+to handle input/output operations.
 
+- Console i/o: std::cin, std::cout, std::cerr
+- file i/o: std::ifstream, std::ofstream, std::fstream (both)
 
 > `std::cout` vs `printf`
 
+### console i/o
 #### cin and cout
 C++ uses the iostream library for input/output (instead of `printf` and `scanf`).
 ```c++
@@ -57,3 +61,4 @@ cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
 > ⚠ be careful with the EOF as input (ctr-D)
 
+### File i/o
