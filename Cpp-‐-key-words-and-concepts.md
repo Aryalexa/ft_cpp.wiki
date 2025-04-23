@@ -10,7 +10,7 @@
 - 🔹 logging: debug, info, warning, error
 
 
-<details><summary>🔹 <code>struct</code>s in C++</summary>
+<details><summary>🔹 A <code>struct</code> in C++</summary>
 
 A `struct` in C++ is almost identical to a class. 
 The main difference is default access level for its members :
