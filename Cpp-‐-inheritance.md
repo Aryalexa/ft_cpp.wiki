@@ -22,7 +22,7 @@ private ➡ | Not accessible | Not accessible | Not accessible
 
 Use public inheritance for "is-a" relationships.
 
-### Types
+### 🐟Types
 Single, multiple, multilevel, hierarchical, hybrid
 
 ```c++
@@ -41,12 +41,12 @@ class Base { /*...*/ };
 class Child1 : public Base { /*...*/ };
 class Child2 : public Base { /*...*/ };
 ```
-### Protected members
+### 🐟Protected members
 Protected members of a base class are accessible in the derived class but not outside the class hierarchy.
 - Protected members in a base class are initialized by the base class itself. Derived classes can only interact with them after initialization.
 - If protected_member needs to be initialized, you must provide its value via the BaseClass constructor.
 
-### constructor and destructors 
+### 🐟constructor and destructors 
 Order of Execution
 - When constructing, 
   - the base class constructor is executed first, 
@@ -64,12 +64,12 @@ Derived() : Base(42) { // Explicitly calling the parameterized constructor
 }
 ```
 
-### Overriding member functions
+### 🐟Overriding member functions
 The derived class can redefine functions of the base class. To achieve this:
 - Use the same function signature.
 - In C++11 and later, use the override keyword for clarity
 
-### Diamond inheritance
+### 🐟Diamond inheritance
 well-known problem in C++ caused by multiple inheritance, where a derived class inherits from two base classes that both derive from a common base class. This can lead to ambiguity and inefficiency, but C++ provides mechanisms to resolve these issues.
 ```
      A
@@ -127,5 +127,4 @@ While this resolves ambiguity, it's not ideal because it bypasses polymorphism a
 
 </details>
 
-### Variable shadowing
-...
+
