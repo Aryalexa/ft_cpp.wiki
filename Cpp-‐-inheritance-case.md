@@ -1,3 +1,4 @@
+from 42 cpp mod 05 ex02, a question arises...
 # Question
 An inheritance question. Having an abstract form and 3 children classes, I have 2 alternatives to implement the "execution" of the forms:
 
