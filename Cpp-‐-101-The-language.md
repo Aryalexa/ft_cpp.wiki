@@ -2,7 +2,7 @@
 Leaks
 </summary>
 
-use any of the different tools available on the computer such as leaks, valgrind, or e_fence.
+use any of the different tools available on the computer such as `leaks`, `valgrind`, or `e_fence`.
 </details>
 
 <details><summary>
