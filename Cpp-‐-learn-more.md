@@ -1,3 +1,47 @@
+### intro
+
+<details><summary>🔹 the <code>friend</code> keyword</summary>
+
+- In OOP, encapsulation ensures everything is its it place and protected.
+- The `friend` keyword is a bypass that gives one class or function access to the **private** and **protected** members of another class.
+- Using `friend` excessively can break encapsulation and make code harder to maintain. Use it only when absolutely necessary.
+- Use Carefully for Testing: Friends are sometimes used in testing to grant access to private members for verification. This is fine in test code, but avoid doing it in production.
+</details>
+
+<details><summary>🔹 <code>new</code> keyword</summary>
+...
+- you must avoid memory leaks
+</details>
+
+<details><summary>🔹 Orthodox Canonical Form</summary>
+...
+</details>
+
+<details>
+<summary>🔹 function templates</summary>
+- they go in the header files
+</details>
+
+
+- TTD - test-driven development
+
+
+## variables
+- private static const for MAX_N
+
+
+## other
+
+- typedef inside the class - 
+```c++
+class Account {
+public:
+	typedef Account    t; // declares an alias t for the class Account (type).
+    ...
+};
+```
+
+
 
 ### Iterators: when to use them
 use them when
