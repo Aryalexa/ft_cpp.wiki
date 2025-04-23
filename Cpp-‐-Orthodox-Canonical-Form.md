@@ -96,8 +96,8 @@ MyClass &operator=(MyClass other) { // pass by value (copy)
   delete data;
 }
 ```
-#### getters inside
-You should access members _directly_ inside the **copy constructor** and **copy assignment operator**, rather than using getters.
+#### getters inside?
+No. You should access members _directly_ inside the **copy constructor** and **copy assignment operator**, rather than using getters.
 - more efficient
 - more control - no no extra logic, unnecessary for copying.
 - consistency - replicate directly the object's internal state
