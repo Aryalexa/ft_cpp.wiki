@@ -1,6 +1,6 @@
 Subtype polymorphism, abstract classes, interfaces
 
-### polymorphism
+### 🐡polymorphism
 - Polymorphism allows the same interface or method to be used for different types or in different ways. 
 - In C++, it’s primarily achieved through inheritance and virtual functions.
 
@@ -50,7 +50,7 @@ int main() {
 
 </details>
 
-### `virtual` keyword
+### 🐡`virtual` keyword
 
 <details><summary>virtual functions vs virtual inheritance</summary>
 
@@ -80,7 +80,7 @@ class D : public B, public C {};  // Only one shared instance of A is inherited
 
 </details>
 
-### copying: shallow and deep copies
+### 🐡copying: shallow and deep copies
 
 Aspect	|Shallow Copy	|Deep Copy
 --|--|--
@@ -92,7 +92,7 @@ Issues	|Double-deletion, dangling pointers.	|None, as resources are independent.
 Use Deep Copy when your class involves dynamically allocated memory or other shared resources.
 
 
-### Abstract classes
+### 🐡Abstract classes
 
 Abstract classes in C++ are classes designed to act as a base class and cannot be instantiated on their own. They are often used to define a common interface for a family of derived classes.
 - A class is considered abstract if it contains at least one pure virtual function. Using `= 0`.
@@ -106,9 +106,9 @@ public:
 - If a derived class does not implement all pure virtual functions from its base class, it is also considered abstract and cannot be instantiated.
 - Always provide a **virtual destructor** in base classes to ensure proper cleanup.
 - Abstract classes are often used in polymorphism, where the base class provides a common interface for all derived classes.
+- Interfaces are abstract classes with all their functions being pure virtual. A cpp file for implementation is no needed.
 
-
-### dependencies
+### 🐡dependencies between classes
 Let's say
 - Class `IChar` (interface) uses class `Mat`.
 - Class `Mat` uses class `IChar`.
