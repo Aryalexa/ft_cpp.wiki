@@ -1,3 +1,18 @@
+overload of operators `<retType> [&]operator<Symbol>() [const]`
+  - it can return a variable or a reference (&).
+  - if the args should not change -> const (the arg)
+  - if you don't need a copy of the args -> reference
+  - if the operation should not change the obj calling -> const (the fn)
+
+### insertion operator `<<`
+it inserts a representation into the output stream object passed as a parameter.
+```c++
+// overload 
+std::ostream &operator<<(std::ostream &out, const MyClass &obj) const;
+//  - it should return a reference: the modified ostream object. 
+//  - the second parameter changes to what we want to use with <<.
+```
+
 ## within a class
 
 ### comparison operators.
