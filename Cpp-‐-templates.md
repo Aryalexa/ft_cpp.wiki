@@ -41,7 +41,7 @@ void some_func(Func func)
 🔒 Limitations:
 - No functors (structs/classes with operator()).
 - Can’t easily pass functions that take additional/bound arguments.
--Signature must be precise. You can’t omit parameters or use overloads.
+- Signature must be precise. You can’t omit parameters or use overloads.
 </details>
 
 <details><summary>
