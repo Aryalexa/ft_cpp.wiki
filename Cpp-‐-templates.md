@@ -85,7 +85,7 @@ Use:
 
 ```cpp
 MyClass<int> obj_i(param);
-MyClass<str> obj_s(param);
+MyClass<std::string> obj_s(param);
 
 ...
 ```
