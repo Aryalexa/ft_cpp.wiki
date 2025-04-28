@@ -67,3 +67,26 @@ some_func<int>(Double()); // Totally valid
 </details>
 
 ## Class templates
+You can define your templates in the header files as usual. Or, if you want to, you
+can write your template declarations in the header files and write their implementations
+in `.tpp` files.
+
+```c++
+template <typename T>
+class MyClass
+{
+private:
+  T c;
+...
+}
+```
+
+Use:
+
+```cpp
+MyClass<int> obj_i(param);
+MyClass<str> obj_s(param);
+
+...
+```
+
