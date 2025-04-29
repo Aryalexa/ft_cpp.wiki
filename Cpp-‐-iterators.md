@@ -1,10 +1,37 @@
 ## Iterators
-allowing sequential access to elements in containers.
+Iterators are used to access and iterate through elements of data structures (vectors, sets, etc.), by "pointing" to them.
 
+Example "iterate through a vector"
+```cpp
+// Create a vector called cars that will store strings
+vector<string> cars = {"Volvo", "BMW", "Ford", "Mazda"};
+
+// Create a vector iterator called it // we have explicitly declaring and specifying the type of the iterator. (c++98)
+vector<string>::iterator it;
+
+// Loop through the vector with the iterator
+for (it = cars.begin(); it != cars.end(); ++it) {
+  cout << *it << "\n";
+}
+```
+- we create a "vector iterator" called `it`, that we will use to loop through the vector.
+- `begin()` and `end()` are functions that belong to data structures
+  - `begin()` returns an iterator that points to the first element of the data structure.
+  - `end()` returns an iterator that points to one position after the last element. (`it = cars.end() - 1; // last elem`)
+- The dereference operator `(*it)` accesses the element the iterator points to.
+- Use 'typename' prior to dependent type name like `T::iterator`
+
+
+They allow sequential access to elements in containers.
 - i/o iterators (read-only/write-only) 🌼
 - bidirectional iterators: `std::list`
 - random-access iterators: `std:vector`
 
+> When you are just reading the elements, and don't need to modify them, the for-each loop is much simpler and cleaner than iterators.
+> However, when you need to add, modify, or remove elements during iteration, iterate in reverse, or skip elements, you should use iterators.
+
+
+> different data structures support iterators (vector, list, deque, map and set), while stacks and queues do not.
 
 
 ### Iterators: when to use them
@@ -15,12 +42,16 @@ use them when
 
 2. Performing Reverse Iteration
 - using reverse iterators `rbegin()` and `rend()`
+
 3. Algorithm integration
 - Many STL algorithms (e.g., std::sort, std::find) accept iterators as input. 
 ```c++
 std::vector<int> vec = {3, 1, 4, 1, 5};
 std::sort(vec.begin(), vec.end());  // Sorts the vector using iterators
 ```
+- For example, the sort() function takes iterators (typically returned by begin() and end()) as parameters to sort elements in a data structure from the beginning to the end.
+
+
 
 
 
