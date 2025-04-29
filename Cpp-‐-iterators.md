@@ -37,19 +37,19 @@ Iterators allow sequential access to elements in containers.
 ### Iterators: when to use them
 use them when
 1. Container Doesn't Support Indexing
-- Containers like list, map, set does not, the only way to traverse them efficiently is with iterators.
-- For containers like std::vector or std::deque, **index**-based loops are often simpler and more readable.
+  - Containers like list, map, set does not, the only way to traverse them efficiently is with iterators.
+  - For containers like std::vector or std::deque, **index**-based loops are often simpler and more readable.
 
 2. Performing Reverse Iteration
-- using reverse iterators `rbegin()` and `rend()`
+  - using reverse iterators `rbegin()` and `rend()`
 
 3. Algorithm integration
-- Many STL algorithms (e.g., std::sort, std::find) accept iterators as input. 
+  - Many STL algorithms (e.g., std::sort, std::find) accept iterators as input. 
 ```c++
 std::vector<int> vec = {3, 1, 4, 1, 5};
 std::sort(vec.begin(), vec.end());  // Sorts the vector using iterators
 ```
-- For example, the sort() function takes iterators (typically returned by begin() and end()) as parameters to sort elements in a data structure from the beginning to the end.
+  - For example, the sort() function takes iterators (typically returned by begin() and end()) as parameters to sort elements in a data structure from the beginning to the end.
 
 
 
