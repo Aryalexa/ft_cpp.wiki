@@ -202,11 +202,16 @@ std::cout << "8) Map is empty: " << (m.empty() ? "true" : "false") << '\n';
 
 <details><summary> 🏔stack </summary>
 
+`std::stack` is a container adaptor, which:
+- Does not expose iterators.
+- Uses an underlying container like std::deque or std::vector.
+
 Very easy:
 - .push() → add element
 - .pop() → remove top element
 - .top() → access top element
 - .empty() → check if stack is empty
+
 ```cpp
 // stack
 std::stack<int> s;
@@ -297,8 +302,10 @@ std::cout << "\n";
 🍅 What Makes a Container Iterable?
 
 A container is iterable if it provides:
-- begin() and end() member functions
 - An iterator type that supports traversal (e.g., forward, bidirectional)
+  - We can do `container::iterator`.
+- begin() and end() member functions
+  - they return an iterator for the container.
 
 ...
 
