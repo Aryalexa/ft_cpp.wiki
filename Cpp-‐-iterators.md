@@ -27,30 +27,30 @@ Iterators allow sequential access to elements in containers.
 - bidirectional iterators: `std::list`
 - random-access iterators: `std:vector`
 
-> When you are just reading the elements, and don't need to modify them, the for-each loop is much simpler and cleaner than iterators.
-> However, when you need to add, modify, or remove elements during iteration, iterate in reverse, or skip elements, you should use iterators.
 
+
+### Iterators: when to use them
 
 > different data structures support iterators (vector, list, deque, map and set), while stacks and queues do not.
 
 
-### Iterators: when to use them
 use them when
-1. Container Doesn't Support Indexing
-  - Containers like list, map, set does not, the only way to traverse them efficiently is with iterators.
-  - For containers like std::vector or std::deque, **index**-based loops are often simpler and more readable.
+- 🍍 Container Doesn't Support Indexing
+  - Containers like `list`, `map`, `set` does not, the only way to traverse them efficiently is with iterators.
+  - For containers like `std::vector` or `std::deque`, **index**-based loops are often simpler and more readable.
+  > When you are just reading the elements, and don't need to modify them, the for-each loop is much simpler and cleaner than iterators.
+  > However, when you need to add, modify, or remove elements during iteration, iterate in reverse, or skip elements, you should use iterators.
 
-2. Performing Reverse Iteration
+- 🍍 Performing Reverse Iteration
   - using reverse iterators `rbegin()` and `rend()`
 
-3. Algorithm integration
-  - Many STL algorithms (e.g., std::sort, std::find) accept iterators as input. 
-```c++
-std::vector<int> vec = {3, 1, 4, 1, 5};
-std::sort(vec.begin(), vec.end());  // Sorts the vector using iterators
-```
-  - For example, the sort() function takes iterators (typically returned by begin() and end()) as parameters to sort elements in a data structure from the beginning to the end.
-
+- 🍍 Algorithm integration
+  - Many STL algorithms (e.g., `std::sort`, `std::find`) accept iterators as input. 
+  - For example, the `sort()` function takes iterators (typically returned by `begin()` and `end()`) as parameters to sort elements in a data structure from the beginning to the end.
+  ```c++
+  std::vector<int> vec = {3, 1, 4, 1, 5};
+  std::sort(vec.begin(), vec.end());  // Sorts the vector using iterators
+  ```
 
 
 
