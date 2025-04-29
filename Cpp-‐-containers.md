@@ -292,6 +292,15 @@ std::cout << "\n";
 ```
 </details>
 
+## Iterating Containers
+
+🍅 What Makes a Container Iterable?
+
+A container is iterable if it provides:
+- begin() and end() member functions
+- An iterator type that supports traversal (e.g., forward, bidirectional)
+
+...
 
 ---
 
