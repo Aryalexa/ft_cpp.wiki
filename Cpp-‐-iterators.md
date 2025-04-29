@@ -6,7 +6,7 @@ Example "iterate through a vector"
 // Create a vector called cars that will store strings
 vector<string> cars = {"Volvo", "BMW", "Ford", "Mazda"};
 
-// Create a vector iterator called it // we have explicitly declaring and specifying the type of the iterator. (c++98)
+// Create a vector<string> iterator
 vector<string>::iterator it;
 
 // Loop through the vector with the iterator
@@ -15,14 +15,14 @@ for (it = cars.begin(); it != cars.end(); ++it) {
 }
 ```
 - we create a "vector iterator" called `it`, that we will use to loop through the vector.
+- we have to explicitly declare and specify the type of the iterator (c++98). Use 'typename' prior to dependent type names like `T::iterator`
 - `begin()` and `end()` are functions that belong to data structures
   - `begin()` returns an iterator that points to the first element of the data structure.
   - `end()` returns an iterator that points to one position after the last element. (`it = cars.end() - 1; // last elem`)
 - The dereference operator `(*it)` accesses the element the iterator points to.
-- Use 'typename' prior to dependent type name like `T::iterator`
 
 
-They allow sequential access to elements in containers.
+Iterators allow sequential access to elements in containers.
 - i/o iterators (read-only/write-only) 🌼
 - bidirectional iterators: `std::list`
 - random-access iterators: `std:vector`
