@@ -78,4 +78,6 @@ void MyClass::display() const {
 - Const and Reference Members Must Be Initialized
   - `const` and reference members must be initialized in the initializer list because they cannot be assigned to after construction.
 #### static members
+- static member variables must be defined outside the class (in one .cpp file)
+
 ... 🏗
