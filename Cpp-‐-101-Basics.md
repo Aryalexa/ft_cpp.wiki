@@ -59,40 +59,7 @@ for (int val : vec) {  // Modern C++11+
 ```
 </details>
 
-<details><summary> 
-<h3>📗 strings</h3>
-</summary>
 
-The class `std::string` is provided.
-
-```c++
-#include <string>
-
-int main(){
-  std::string s = "hi";
-}
-```
-
-#### character functions
-- Library: `cctype`. The library for character functions: classification and conversion.
-
-> Note: If you include <ctype.h> instead of <cctype>, the functions are in the global namespace.
-
-```c++
-#include <cctype>
-
-c = std::toupper(c); // uppercase for a character
-```
-
-#### string functions
-- for traverse the string we can use the string methods `.length()` or `.size()`
-- concat: s1 + s2
-- substr: `std::string::substr`
-- search: `std::string::find`
-- ...
-
-
-</details>
 
 <details><summary> 
 <h3>📗 writing programs</h3>
