@@ -21,15 +21,24 @@ int main(){
 c = std::toupper(c); // uppercase for a character
 ```
 
-#### string functions
+### string functions
 - for traverse the string we can use the string methods `.length()` or `.size()`
 - concat: s1 + s2
 - substr: `std::string::substr`
 - search: `std::string::find`
 - ...
 
+### output format manipulation
+```c++
+#include <iomanip>  // For manipulators
+
+std::cout << std::fixed << std::setprecision(2) << 3.14159 << std::endl;  // Outputs 3.14
+```
+
+
+
 <details><summary> 
-<h3> ⛓ parsing strings: <code>std::istringstream</code> </h3>
+<h2> ⛓ parsing strings: <code>std::istringstream</code> </h2>
 </summary>
 
 - It’s a stream class that lets you treat a `std::string` like a stream, e.g., like reading from `std::cin`.
@@ -172,7 +181,7 @@ if (!ss) {  // Equivalent to if (!ss.good())
 </details>
 
 <details><summary> 
-<h3> ⛓ composing strings: <code>std::ostringstream</code> </h3>
+<h2> ⛓ composing strings: <code>std::ostringstream</code> </h2>
 </summary>
 
 
