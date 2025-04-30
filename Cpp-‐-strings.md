@@ -10,6 +10,16 @@ int main(){
 }
 ```
 
+- no need to manually reserve/free memory, all is done automatically.
+- they can be compare directly
+
+#### string functions
+- `.length()` or `.size()`
+- concat: s1 + s2
+- substr: `std::string::substr`
+- search: `std::string::find`
+- ...
+
 #### character functions
 - Library: `cctype`. The library for character functions: classification and conversion.
 
@@ -21,20 +31,19 @@ int main(){
 c = std::toupper(c); // uppercase for a character
 ```
 
-### string functions
-- for traverse the string we can use the string methods `.length()` or `.size()`
-- concat: s1 + s2
-- substr: `std::string::substr`
-- search: `std::string::find`
-- ...
 
-### output format manipulation
+
+### 🔮 output format manipulation
 ```c++
 #include <iomanip>  // For manipulators
 
 std::cout << std::fixed << std::setprecision(2) << 3.14159 << std::endl;  // Outputs 3.14
 ```
+- `std::fixed` forces fixed-point notation: the precision specify the number of digits after the decimal.
+- If you want only meaningful digits but preserve decimals, skip std::fixed.
 
+Other useful funcs
+- `std::setw` - set width for the next value;
 
 
 <details><summary> 
