@@ -93,6 +93,16 @@ Associative containers common operations
   - random access ([] op, at()) (O(1) for random access)
 - operators: capacity, reserve
 
+Internal Structure
+- Contiguous memory layout (like C arrays).
+- Single memory block allocated on the heap.
+
+Use vector when:
+- You need fast random access.
+- Frequent use of push_back().
+- You don't need fast insertions/removals at the front.
+- Cache performance is important (contiguous memory helps).
+
 ```cpp
 // Create a vector containing integers
 std::vector<int> v; // = {8, 4, 5, 9}; //Brace initialization was introduced in C++11.
@@ -127,8 +137,18 @@ if (it != l.end())
 </details>
 
 <details><summary> 🏔deque </summary>
-
+Double-ended queue.
 - highlight: Fast insertions/removals _at both ends_. push and pop for front and back.
+
+Internal Structure
+- Internally composed of multiple memory blocks (segments).
+- Supports fast insertion/removal from both ends.
+
+Use `deque` when:
+- You need fast push/pop at both ends.
+- Memory allocation overhead at front/back is important.
+- You don’t care about slight random-access performance penalty.
+
 ```cpp
 
 // Create a deque containing integers
