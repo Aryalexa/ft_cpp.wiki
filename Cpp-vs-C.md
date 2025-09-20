@@ -108,5 +108,46 @@ delete o;
 
 ## 6. OO features like constructors
 
+## 7. C vs C++: Switch vs Virtual Functions
+
+### In C
+
+* **No polymorphism** → behavior chosen manually.
+* Common pattern: `switch` on type enum.
+* Example:
+
+  ```c
+  switch(shape.type) {
+      case CIRCLE:   draw_circle(shape); break;
+      case RECT:     draw_rect(shape);   break;
+  }
+  ```
+* Downsides: centralized logic, hard to extend.
+
+### In C++
+
+* **Polymorphism via inheritance + virtual functions**.
+* Each class defines its own behavior.
+* Example:
+
+  ```cpp
+  class Shape { public: virtual void draw() = 0; };
+  class Circle: public Shape { void draw() override { /*...*/ } };
+  class Rect:   public Shape { void draw() override { /*...*/ } };
+
+  Shape* s = new Circle();
+  s->draw(); // no switch
+  ```
+* Benefits: distributed logic, easy to extend.
+
+
+### Relation
+
+* **Switch (C)** = procedural dispatch.
+* **Virtual functions (C++)** = built-in dynamic dispatch.
+* Overuse of `switch` in C++ is a sign you’re not using polymorphism properly.
+
+
+
 ---
  [Learning C++ if you already know C](https://isocpp.org/wiki/faq/c)
